@@ -15,6 +15,7 @@ import {
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { ApiError } from '../utils/ApiError.js';
 import { success } from '../utils/respond.js';
+import { notifyCeo,notifyUsers } from '../services/notificationService.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -80,6 +81,9 @@ router.post('/projects',validate(projectCreateSchema),asyncHandler(async(req,res
   const project = await Project.create({...req.body,code,members,createdBy:req.user._id});
   await audit(req.user,'crm.project.create','Project',project._id,{code});
   await project.populate([{path:'createdBy',select:'name role jobTitle avatarColor'},{path:'members',select:'name role jobTitle avatarColor'}]);
+  const projectNotice={actor:req.user._id,type:'project',severity:'success',title:'New project created',message:`${req.user.name} created ${project.name}.`,link:`/projects/${project._id}`,entityType:'Project',entityId:project._id};
+  if(isCeo(req.user))await notifyUsers({...projectNotice,recipients:project.members.map(member=>member._id),exclude:[req.user._id]}).catch(err=>req.log?.error({err},'project_notification_failed'));
+  else await notifyCeo(projectNotice,[req.user._id]).catch(err=>req.log?.error({err},'project_notification_failed'));
   success(res,{...project.toObject(),tasks:{total:0,done:0}},'Project created.',201);
 }));
 
@@ -112,6 +116,7 @@ router.patch('/projects/:id',validate(projectUpdateSchema),asyncHandler(async(re
   await project.save();
   await project.populate([{path:'createdBy',select:'name role jobTitle avatarColor email'},{path:'members',select:'name role jobTitle avatarColor email'}]);
   await audit(req.user,'crm.project.update','Project',project._id,{fields:Object.keys(req.body)});
+  if(req.body.status!==undefined||req.body.progress!==undefined)await notifyUsers({recipients:project.members.map(member=>member._id),exclude:[req.user._id],actor:req.user._id,type:'project',severity:'info',title:'Project updated',message:`${project.name} is ${project.progress}% complete and currently ${project.status.replaceAll('-',' ')}.`,link:`/projects/${project._id}`,entityType:'Project',entityId:project._id}).catch(err=>req.log?.error({err},'project_update_notification_failed'));
   success(res,project,'Project updated.');
 }));
 
@@ -120,6 +125,7 @@ router.post('/projects/:id/updates',validate(projectContributionSchema),asyncHan
   const update = await ProjectUpdate.create({...req.body,project:project._id,author:req.user._id});
   await update.populate('author','name role jobTitle avatarColor');
   await audit(req.user,'crm.contribution.create','ProjectUpdate',update._id,{project:project._id,hours:update.hours});
+  await notifyCeo({actor:req.user._id,type:'contribution',severity:'info',title:'New project contribution',message:`${req.user.name} logged ${update.hours}h on ${project.name}: ${update.summary}.`,link:`/projects/${project._id}`,entityType:'ProjectUpdate',entityId:update._id},[req.user._id]).catch(err=>req.log?.error({err},'contribution_notification_failed'));
   success(res,update,'Work update added.',201);
 }));
 
@@ -152,6 +158,7 @@ router.post('/projects/:id/tasks',allowRoles('ceo','admin'),validate(projectTask
   if (!project.members.some(id=>String(id)===String(assignee._id))) {project.members.push(assignee._id);await project.save();}
   await task.populate([{path:'assignedTo',select:'name role jobTitle avatarColor'},{path:'createdBy',select:'name'}]);
   await audit(req.user,'crm.task.create','ProjectTask',task._id,{project:project._id,assignedTo:assignee._id});
+  await notifyUsers({recipients:[assignee._id],exclude:[req.user._id],actor:req.user._id,type:'task',severity:'action',title:task.kind==='todo'?'New todo assigned':'New task assigned',message:`${req.user.name} assigned “${task.title}” in ${project.name}.`,link:`/projects/${project._id}`,entityType:'ProjectTask',entityId:task._id}).catch(err=>req.log?.error({err},'task_assignment_notification_failed'));
   success(res,task,'Task assigned.',201);
 }));
 
@@ -168,6 +175,7 @@ router.patch('/tasks/:id',validate(taskUpdateSchema),asyncHandler(async(req,res)
   assertId(req.params.id);
   const task = await ProjectTask.findById(req.params.id);
   if (!task) throw new ApiError(404,'Task not found.');
+  const previousStatus=task.status;const taskCreator=task.createdBy;
   await findProject(task.project,req.user);
   if (!isCeo(req.user)) {
     if (String(task.assignedTo)!==String(req.user._id)) throw new ApiError(403,'This task is not assigned to you.');
@@ -178,6 +186,7 @@ router.patch('/tasks/:id',validate(taskUpdateSchema),asyncHandler(async(req,res)
   task.completedAt=task.status==='done'?(task.completedAt||new Date()):undefined;
   await task.save();await task.populate([{path:'project',select:'name code status'},{path:'assignedTo',select:'name role jobTitle avatarColor'},{path:'createdBy',select:'name'}]);
   await audit(req.user,'crm.task.update','ProjectTask',task._id,{fields:Object.keys(req.body)});
+  if(req.body.status&&req.body.status!==previousStatus)await notifyUsers({recipients:[taskCreator],exclude:[req.user._id],actor:req.user._id,type:'task',severity:req.body.status==='done'?'success':'info',title:req.body.status==='done'?'Task completed':'Task status updated',message:`${req.user.name} moved “${task.title}” to ${req.body.status.replaceAll('-',' ')}.`,link:`/projects/${task.project._id}`,entityType:'ProjectTask',entityId:task._id}).catch(err=>req.log?.error({err},'task_status_notification_failed'));
   success(res,task,'Task updated.');
 }));
 
@@ -195,6 +204,7 @@ router.post('/team',allowRoles('ceo','admin'),validate(teamMemberSchema),asyncHa
   const {password,...profile}=req.body;const passwordHash=await User.hashPassword(password);
   const user=await User.create({...profile,email:profile.email.toLowerCase(),passwordHash});
   await audit(req.user,'crm.team.create','AdminUser',user._id,{role:user.role});
+  await notifyUsers({recipients:[user._id],actor:req.user._id,type:'team',severity:'success',title:'Welcome to GenerationsFix CRM',message:`Your ${user.role} workspace is ready. Projects and assignments will appear here.`,link:'/',entityType:'AdminUser',entityId:user._id}).catch(err=>req.log?.error({err},'team_welcome_notification_failed'));
   success(res,{id:user.id,name:user.name,email:user.email,role:user.role,jobTitle:user.jobTitle,active:user.active},'Team member created.',201);
 }));
 

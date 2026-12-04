@@ -17,6 +17,7 @@ const ContactsAdmin = lazy(() => import('./pages/ContactsAdmin'));
 const NewsletterAdmin = lazy(() => import('./pages/NewsletterAdmin'));
 const ServicesAdmin = lazy(() => import('./pages/ServicesAdmin'));
 const ActivityAdmin = lazy(() => import('./pages/ActivityAdmin'));
+const Notifications = lazy(() => import('./pages/Notifications'));
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode><AppErrorBoundary><BrowserRouter basename="/admin"><Suspense fallback={<div className="admin-boot">Loading GenerationsFix Admin…</div>}><Routes>
@@ -34,6 +35,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <Route path="newsletter" element={<NewsletterAdmin />} />
       <Route path="services" element={<ServicesAdmin />} />
       <Route path="activity" element={<ActivityAdmin />} />
+      <Route path="notifications" element={<Notifications />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes></Suspense></BrowserRouter></AppErrorBoundary></React.StrictMode>

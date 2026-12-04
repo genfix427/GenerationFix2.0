@@ -36,6 +36,7 @@ Both frontend applications proxy `/api` to the Express server during development
 - Every CRM mutation is validated on the API and recorded in the activity log. Employee permissions are enforced server-side.
 - Projects include client context, members, schedule, priority, progress, budget, task board, and a date-wise contribution timeline.
 - CEO website operations include a live overview, enquiry pipeline, contact inbox, newsletter audience, services catalogue, user management, and activity audit log.
+- The notification center persists CRM assignments, task progress, contributions, team events, enquiries, contact messages, and newsletter signups. Server-Sent Events deliver unread counts, toasts, read state, and deletions to the dashboard in real time.
 
 ## External services
 
