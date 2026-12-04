@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import AppErrorBoundary from './components/AppErrorBoundary';
 import './styles.css';
 
 const AdminLayout = lazy(() => import('./pages/AdminLayout'));
@@ -18,7 +19,7 @@ const ServicesAdmin = lazy(() => import('./pages/ServicesAdmin'));
 const ActivityAdmin = lazy(() => import('./pages/ActivityAdmin'));
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode><BrowserRouter basename="/admin"><Suspense fallback={<div className="admin-boot">Loading GenerationsFix Admin…</div>}><Routes>
+  <React.StrictMode><AppErrorBoundary><BrowserRouter basename="/admin"><Suspense fallback={<div className="admin-boot">Loading GenerationsFix Admin…</div>}><Routes>
     <Route path="login" element={<AdminLogin />} />
     <Route element={<AdminLayout />}>
       <Route index element={<Dashboard />} />
@@ -35,5 +36,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <Route path="activity" element={<ActivityAdmin />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes></Suspense></BrowserRouter></React.StrictMode>
+  </Routes></Suspense></BrowserRouter></AppErrorBoundary></React.StrictMode>
 );

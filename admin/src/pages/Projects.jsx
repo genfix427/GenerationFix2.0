@@ -5,6 +5,12 @@ import { Avatar, EmptyState, ErrorNotice, Modal, Progress, StatusBadge } from '.
 import { api, formatDate } from '../lib';
 
 const blank = {name:'',description:'',client:{name:'',email:'',phone:''},status:'planning',priority:'medium',startDate:'',dueDate:'',budget:0,progress:0,tags:'',members:[]};
+const normalizeProject = project => ({
+  ...project,
+  members:Array.isArray(project?.members)?project.members:[],
+  tasks:{total:Number(project?.tasks?.total||0),done:Number(project?.tasks?.done||0)},
+  progress:Number(project?.progress||0)
+});
 
 function ProjectForm({ team, isCeo, close, created }) {
   const [form,setForm]=useState(blank);const [saving,setSaving]=useState(false);const [error,setError]=useState('');
@@ -20,7 +26,7 @@ function ProjectForm({ team, isCeo, close, created }) {
 
 export default function Projects(){
   const {isCeo}=useOutletContext();const[projects,setProjects]=useState([]);const[team,setTeam]=useState([]);const[loading,setLoading]=useState(true);const[showCreate,setShowCreate]=useState(false);const[search,setSearch]=useState('');const[status,setStatus]=useState('');
-  async function load(){setLoading(true);try{const response=await api.get('/admin/crm/projects');setProjects(response.data.data);}finally{setLoading(false);}}
+  async function load(){setLoading(true);try{const response=await api.get('/admin/crm/projects');setProjects((response.data.data||[]).map(normalizeProject));}finally{setLoading(false);}}
   useEffect(()=>{load();api.get('/admin/crm/team').then(r=>setTeam(r.data.data)).catch(()=>{});},[]);
   const visible=useMemo(()=>projects.filter(project=>(!status||project.status===status)&&(!search||`${project.name} ${project.code} ${project.client?.name}`.toLowerCase().includes(search.toLowerCase()))),[projects,search,status]);
   return <div className="crm-page"><div className="crm-hero compact"><div><span>Project portfolio</span><h1>Projects</h1><p>Plan the work, bring the right people together, and keep every delivery moving.</p></div><button className="admin-button crm-primary" onClick={()=>setShowCreate(true)}><Plus/>New project</button></div>
@@ -29,8 +35,8 @@ export default function Projects(){
       <header><div className="project-symbol"><BriefcaseBusiness/></div><div><span>{project.code}</span><h2>{project.name}</h2></div><StatusBadge value={project.status}/></header><p>{project.description||'No project description has been added yet.'}</p>
       <div className="project-meta"><span><CalendarDays/>{formatDate(project.dueDate,'No target date')}</span><span><Users/>{project.members?.length||0} members</span></div>
       <div className="project-progress"><div><span>Project progress</span><strong>{project.progress}%</strong></div><Progress value={project.progress}/></div>
-      <footer><div className="avatar-stack">{project.members?.slice(0,4).map(member=><Avatar key={member._id} user={member} size="sm"/>)}</div><span>{project.tasks.done}/{project.tasks.total} tasks done</span></footer>
+      <footer><div className="avatar-stack">{project.members.slice(0,4).map(member=><Avatar key={member._id} user={member} size="sm"/>)}</div><span>{project.tasks.done}/{project.tasks.total} tasks done</span></footer>
     </Link>)}</div>:<EmptyState title="No projects found" text="Create the first project or adjust your filters." action={<button className="admin-button crm-primary" onClick={()=>setShowCreate(true)}><Plus/>Create project</button>}/>} 
-    {showCreate&&<ProjectForm team={team} isCeo={isCeo} close={()=>setShowCreate(false)} created={project=>{setProjects(current=>[project,...current]);setShowCreate(false);}}/>}
+    {showCreate&&<ProjectForm team={team} isCeo={isCeo} close={()=>setShowCreate(false)} created={project=>{setProjects(current=>[normalizeProject(project),...current]);setShowCreate(false);}}/>}
   </div>;
 }

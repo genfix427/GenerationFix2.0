@@ -80,7 +80,7 @@ router.post('/projects',validate(projectCreateSchema),asyncHandler(async(req,res
   const project = await Project.create({...req.body,code,members,createdBy:req.user._id});
   await audit(req.user,'crm.project.create','Project',project._id,{code});
   await project.populate([{path:'createdBy',select:'name role jobTitle avatarColor'},{path:'members',select:'name role jobTitle avatarColor'}]);
-  success(res,project,'Project created.',201);
+  success(res,{...project.toObject(),tasks:{total:0,done:0}},'Project created.',201);
 }));
 
 router.get('/projects/:id',asyncHandler(async(req,res)=>{

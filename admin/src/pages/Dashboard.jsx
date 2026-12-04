@@ -43,7 +43,7 @@ export default function Dashboard() {
     <div className="crm-dashboard-grid">
       <section className="crm-panel activity-panel">
         <header><div><span className="section-kicker">Live activity</span><h2>Recent contributions</h2></div><Link to="/projects">All projects</Link></header>
-        {data.recentUpdates.length ? <div className="activity-feed">{data.recentUpdates.map(update => <article key={update._id}>
+        {(data.recentUpdates||[]).length ? <div className="activity-feed">{(data.recentUpdates||[]).map(update => <article key={update._id}>
           <Avatar user={update.author} /><div><p><strong>{update.author?.name}</strong> logged work on <Link to={`/projects/${update.project?._id}`}>{update.project?.name}</Link></p><h3>{update.summary}</h3><span>{formatDate(update.workDate)} · {update.hours}h · {update.category}</span></div>
         </article>)}</div> : <EmptyState title="No contributions yet" text="Project updates will appear here as the team logs work." />}
       </section>
