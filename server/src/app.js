@@ -10,5 +10,13 @@ app.use('/api/v1',rateLimit({windowMs:60*1000,limit:300,standardHeaders:true,leg
 app.get('/api/v1/health',(_req,res)=>success(res,{status:'healthy',timestamp:new Date().toISOString(),uptime:process.uptime()},'API is healthy.'));
 const openapi={openapi:'3.0.3',info:{title:'GenerationsFix API',version:'1.0.0'},servers:[{url:'/api/v1'}],paths:{'/health':{get:{summary:'Health check',responses:{200:{description:'Healthy'}}}},'/enquiries':{post:{summary:'Submit a consultation enquiry',responses:{201:{description:'Created'},422:{description:'Validation error'},429:{description:'Rate limited'}}}},'/services':{get:{summary:'List published services',responses:{200:{description:'Success'}}}},'/newsletter/subscribe':{post:{summary:'Subscribe with consent',responses:{201:{description:'Subscribed'}}}}}};
 app.use('/api/docs',swaggerUi.serve,swaggerUi.setup(openapi,{customSiteTitle:'GenerationsFix API'}));app.use('/api/v1/auth',authRoutes);app.use('/api/v1/admin',adminRoutes);app.use('/api/v1',publicRoutes);
-if(env.NODE_ENV==='production'){const __dirname=path.dirname(fileURLToPath(import.meta.url));const clientDist=path.resolve(__dirname,'../../client/dist');app.use(express.static(clientDist,{maxAge:'1y',immutable:true,index:false}));app.get('*',(req,res,next)=>{if(req.path.startsWith('/api/'))return next();res.sendFile(path.join(clientDist,'index.html'));});}
+if(env.NODE_ENV==='production'){
+  const __dirname=path.dirname(fileURLToPath(import.meta.url));
+  const clientDist=path.resolve(__dirname,'../../client/dist');
+  const adminDist=path.resolve(__dirname,'../../admin/dist');
+  app.use('/admin',express.static(adminDist,{maxAge:'1y',immutable:true,index:false}));
+  app.get(/^\/admin(?:\/.*)?$/,(req,res)=>res.sendFile(path.join(adminDist,'index.html')));
+  app.use(express.static(clientDist,{maxAge:'1y',immutable:true,index:false}));
+  app.get(/^(?!\/api\/).*/,(req,res)=>res.sendFile(path.join(clientDist,'index.html')));
+}
 app.use(notFound);app.use(errorHandler);export default app;
