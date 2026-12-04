@@ -16,7 +16,7 @@ export default function Header() {
         {nav.map(([label, path]) => <NavLink key={path} to={path}>{label}</NavLink>)}
       </nav>
       <div className="nav-actions">
-        <Link className="phone-link" to="/contact">Contact</Link>
+        <a className="phone-link" href="tel:+17865056525">+1 (786) 505-6525</a>
         <Link className="button button-sm" to="/consultation">Free consultation</Link>
         <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
       </div>
