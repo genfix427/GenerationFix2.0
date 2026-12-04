@@ -1,0 +1,12 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Navigate, useOutletContext } from 'react-router-dom';
+import { Activity, Filter, Search, ShieldCheck } from 'lucide-react';
+import { Avatar, EmptyState } from '../components/CrmUi';
+import { api, formatDate } from '../lib';
+
+const actionLabel=value=>String(value||'activity').replaceAll('.',' · ').replaceAll('_',' ');
+export default function ActivityAdmin(){const{isCeo}=useOutletContext();const[items,setItems]=useState([]);const[query,setQuery]=useState('');const[loading,setLoading]=useState(true);useEffect(()=>{if(isCeo)api.get('/admin/activity').then(r=>setItems(r.data.data)).finally(()=>setLoading(false));},[isCeo]);const visible=useMemo(()=>items.filter(item=>!query||`${item.action} ${item.actor?.name} ${item.entityType}`.toLowerCase().includes(query.toLowerCase())),[items,query]);if(!isCeo)return <Navigate to="/" replace/>;
+  return <div className="crm-page"><div className="crm-hero compact"><div><span>Security & accountability</span><h1>Activity log</h1><p>A chronological audit trail of important CRM and website-management actions.</p></div><div className="audit-shield"><ShieldCheck/><span><strong>Audit enabled</strong><small>{items.length} recent events</small></span></div></div><div className="crm-filterbar"><label><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search action, user, or record type"/></label><span><Filter/>Newest first</span></div>
+    {loading?<div className="admin-loading">Loading activity…</div>:visible.length?<div className="audit-timeline">{visible.map(item=><article key={item._id}><div className="audit-icon"><Activity/></div><div className="audit-card"><header><div className="person-cell"><Avatar user={item.actor}/><span><strong>{item.actor?.name||'System'}</strong><small>{item.actor?.jobTitle||item.actor?.email}</small></span></div><time>{formatDate(item.createdAt)}<small>{new Date(item.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></time></header><div><strong>{actionLabel(item.action)}</strong><span>{item.entityType||'System record'}</span></div>{item.metadata&&<code>{Object.entries(item.metadata).map(([key,value])=>`${key}: ${Array.isArray(value)?value.join(', '):value}`).join(' · ')}</code>}</div></article>)}</div>:<EmptyState title="No activity found" text="Important actions will be recorded here automatically."/>}
+  </div>;
+}

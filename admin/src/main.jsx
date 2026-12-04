@@ -10,8 +10,12 @@ const Projects = lazy(() => import('./pages/Projects'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Tasks = lazy(() => import('./pages/Tasks'));
 const Team = lazy(() => import('./pages/Team'));
+const WebsiteOverview = lazy(() => import('./pages/WebsiteOverview'));
 const EnquiriesAdmin = lazy(() => import('./pages/EnquiriesAdmin'));
+const ContactsAdmin = lazy(() => import('./pages/ContactsAdmin'));
+const NewsletterAdmin = lazy(() => import('./pages/NewsletterAdmin'));
 const ServicesAdmin = lazy(() => import('./pages/ServicesAdmin'));
+const ActivityAdmin = lazy(() => import('./pages/ActivityAdmin'));
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode><BrowserRouter basename="/admin"><Suspense fallback={<div className="admin-boot">Loading GenerationsFix Admin…</div>}><Routes>
@@ -22,8 +26,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <Route path="projects/:id" element={<ProjectDetail />} />
       <Route path="tasks" element={<Tasks />} />
       <Route path="team" element={<Team />} />
+      <Route path="users" element={<Team />} />
+      <Route path="website" element={<WebsiteOverview />} />
       <Route path="enquiries" element={<EnquiriesAdmin />} />
+      <Route path="contacts" element={<ContactsAdmin />} />
+      <Route path="newsletter" element={<NewsletterAdmin />} />
       <Route path="services" element={<ServicesAdmin />} />
+      <Route path="activity" element={<ActivityAdmin />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes></Suspense></BrowserRouter></React.StrictMode>

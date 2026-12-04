@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import { Activity, BriefcaseBusiness, CheckCircle2, Clock3, Plus, TimerReset, TrendingUp } from 'lucide-react';
-import { Avatar, EmptyState, Progress, StatusBadge } from '../components/CrmUi';
+import { Activity, BriefcaseBusiness, CheckCircle2, Clock3, Globe2, Inbox, Mail, MessageSquareText, Plus, TimerReset, TrendingUp } from 'lucide-react';
+import { Avatar, EmptyState, Progress } from '../components/CrmUi';
 import { api, formatDate } from '../lib';
 
 export default function Dashboard() {
   const { user, isCeo } = useOutletContext();
   const [data, setData] = useState(null);
+  const [website, setWebsite] = useState(null);
   const [error, setError] = useState('');
 
-  useEffect(() => { api.get('/admin/crm/summary').then(response => setData(response.data.data)).catch(err => setError(err.response?.data?.message || 'CRM data is unavailable.')); }, []);
+  useEffect(() => {
+    Promise.all([
+      api.get('/admin/crm/summary'),
+      isCeo ? api.get('/admin/analytics/dashboard') : Promise.resolve(null)
+    ]).then(([crmResponse,websiteResponse]) => {setData(crmResponse.data.data);setWebsite(websiteResponse?.data?.data||null);})
+      .catch(err => setError(err.response?.data?.message || 'Dashboard data is unavailable.'));
+  }, [isCeo]);
   if (error) return <div className="admin-error">{error}</div>;
   if (!data) return <div className="admin-loading">Loading your CRM workspace…</div>;
 
@@ -31,6 +38,8 @@ export default function Dashboard() {
       <div className="metric-icon"><Icon /></div><div><span>{label}</span><strong>{value}</strong><small>{note}</small></div>
     </article>)}</section>
 
+    {isCeo&&website&&<section className="business-pulse"><header><div><span>Website & growth pulse</span><h2>Live business operations</h2></div><Link to="/website">Open website overview</Link></header><div><Link to="/enquiries"><span><Inbox/></span><div><small>New enquiries</small><strong>{website.newEnquiries}</strong></div></Link><Link to="/contacts"><span><MessageSquareText/></span><div><small>Unread messages</small><strong>{website.newMessages}</strong></div></Link><Link to="/newsletter"><span><Mail/></span><div><small>Subscribers</small><strong>{website.totalSubscribers}</strong></div></Link><Link to="/services"><span><Globe2/></span><div><small>Published services</small><strong>{website.activeServices}</strong></div></Link></div></section>}
+
     <div className="crm-dashboard-grid">
       <section className="crm-panel activity-panel">
         <header><div><span className="section-kicker">Live activity</span><h2>Recent contributions</h2></div><Link to="/projects">All projects</Link></header>
@@ -39,10 +48,10 @@ export default function Dashboard() {
         </article>)}</div> : <EmptyState title="No contributions yet" text="Project updates will appear here as the team logs work." />}
       </section>
 
-      <aside className="crm-side-stack">
+      <div className="crm-side-stack">
         <section className="crm-panel health-card"><div className="health-top"><span><TrendingUp /></span><div><small>Portfolio health</small><strong>{data.averageProgress}%</strong></div></div><Progress value={data.averageProgress} /><p>Average completion across visible projects.</p></section>
         <section className="crm-panel attention-card"><header><div><span className="section-kicker">Attention</span><h2>Work signals</h2></div><Activity /></header><div><span>Overdue tasks</span><strong className={data.tasks.overdue ? 'danger-text' : ''}>{data.tasks.overdue}</strong></div><div><span>Open tasks</span><strong>{data.tasks.total - data.tasks.done}</strong></div><div><span>Completed projects</span><strong>{data.projects.completed}</strong></div></section>
-      </aside>
+      </div>
     </div>
   </div>;
 }

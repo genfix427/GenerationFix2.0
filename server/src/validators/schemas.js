@@ -58,3 +58,11 @@ export const teamMemberUpdateSchema = z.object({
   name:text(2,100).optional(),jobTitle:z.string().trim().min(2).max(100).optional(),
   active:z.boolean().optional(),role:z.enum(['ceo','employee']).optional()
 }).refine(value=>Object.keys(value).length>0);
+export const contactMessageUpdateSchema = z.object({
+  status:z.enum(['new','read','closed']).optional(),
+  notes:z.string().trim().max(2000).optional()
+}).refine(value=>Object.keys(value).length>0);
+export const subscriberUpdateSchema = z.object({
+  status:z.enum(['pending','subscribed','unsubscribed','suppressed']).optional(),
+  segments:z.array(z.string().trim().min(1).max(60)).max(20).optional()
+}).refine(value=>Object.keys(value).length>0);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { projectContributionSchema, projectCreateSchema, projectTaskSchema, teamMemberSchema } from '../validators/schemas.js';
+import { contactMessageUpdateSchema, projectContributionSchema, projectCreateSchema, projectTaskSchema, subscriberUpdateSchema, teamMemberSchema } from '../validators/schemas.js';
 
 describe('CRM validation', () => {
   it('accepts a complete project', () => {
@@ -21,5 +21,10 @@ describe('CRM validation', () => {
 
   it('requires secure credentials for a team member', () => {
     expect(teamMemberSchema.safeParse({name:'Avery Stone',email:'avery@example.com',password:'short',jobTitle:'Designer',role:'employee'}).success).toBe(false);
+  });
+
+  it('accepts valid contact inbox and newsletter management changes', () => {
+    expect(contactMessageUpdateSchema.safeParse({status:'read',notes:'Followed up by email.'}).success).toBe(true);
+    expect(subscriberUpdateSchema.safeParse({status:'subscribed',segments:['monthly digest']}).success).toBe(true);
   });
 });

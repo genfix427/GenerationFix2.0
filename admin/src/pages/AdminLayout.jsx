@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Bell, BriefcaseBusiness, CheckSquare2, Gauge, Globe2, Inbox, LogOut,
-  Menu, Moon, Sun, Users, X
+  Activity, Bell, BriefcaseBusiness, CheckSquare2, Gauge, Globe2, Inbox, LayoutDashboard, LogOut,
+  Mail, Menu, MessageSquareText, Moon, Sun, Users, X
 } from 'lucide-react';
 import Logo from '../components/Logo';
 import { Avatar } from '../components/CrmUi';
@@ -13,7 +13,13 @@ const crmLinks = [
   [BriefcaseBusiness, 'Projects', '/projects'],
   [CheckSquare2, 'Tasks & todos', '/tasks']
 ];
-const businessLinks = [[Inbox, 'Enquiries', '/enquiries'], [Globe2, 'Website services', '/services']];
+const businessLinks = [
+  [LayoutDashboard, 'Website overview', '/website'],
+  [Inbox, 'Enquiries', '/enquiries'],
+  [MessageSquareText, 'Contact inbox', '/contacts'],
+  [Mail, 'Newsletter', '/newsletter'],
+  [Globe2, 'Services', '/services']
+];
 
 function NavGroup({ label, links, close }) {
   return <div className="nav-group"><span>{label}</span>{links.map(([Icon, text, route]) =>
@@ -48,13 +54,13 @@ export default function AdminLayout() {
 
   return <div className="admin-shell crm-shell">
     {open && <button className="nav-scrim" onClick={() => setOpen(false)} aria-label="Close navigation" />}
-    <aside className={open ? 'open' : ''}>
+    <aside className={`primary-sidebar ${open ? 'open' : ''}`}>
       <div className="admin-logo"><Logo light /><button onClick={() => setOpen(false)} aria-label="Close navigation"><X /></button></div>
       <div className="workspace-label"><span>CRM workspace</span><strong>{executive ? 'Executive access' : 'Employee access'}</strong></div>
       <nav>
         <NavGroup label="Workspace" links={crmLinks} close={() => setOpen(false)} />
-        {executive && <NavGroup label="Team" links={[[Users, 'People', '/team']]} close={() => setOpen(false)} />}
-        {executive && <NavGroup label="Growth operations" links={businessLinks} close={() => setOpen(false)} />}
+        {executive && <NavGroup label="Website & growth" links={businessLinks} close={() => setOpen(false)} />}
+        {executive && <NavGroup label="Administration" links={[[Users, 'User management', '/users'], [Activity, 'Activity log', '/activity']]} close={() => setOpen(false)} />}
       </nav>
       <a className="view-site" href={publicUrl}><Globe2 />View public website</a>
       <button className="admin-logout" onClick={logout}><LogOut /> Sign out</button>
