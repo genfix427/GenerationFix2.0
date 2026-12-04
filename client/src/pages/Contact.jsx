@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Clock3, Mail, MapPin, Phone } from 'lucide-react';
-import PageHero from '../components/PageHero';
+import { CalendarCheck, Clock3, Mail, MapPin, Phone, Plus } from 'lucide-react';
+import Seo from '../components/Seo';
 import { api } from '../lib';
 
 const contactCards = [
-  { image:'/images/contact-phone.gif', icon:Clock3, label:'24/7 support', title:'+1 (786) 505-6525', href:'tel:+17865056525', note:'Facing an issue? We are here.' },
-  { image:'/images/contact-support.gif', icon:MapPin, label:'Miami studio', title:'821 SW 2nd St #10', note:'Miami, FL 33130' },
-  { image:'/images/contact-mail.gif', icon:Phone, label:'Book by phone', title:'+1 (786) 505-6525', href:'tel:+17865056525', note:'Call when you are ready to talk.' }
+  { className:'contact-card-address', image:'/images/miami-hero.png', icon:MapPin, label:'Our Miami studio', title:'821 SW 2nd St #10', note:'Miami, FL 33130', href:'https://www.google.com/maps/search/?api=1&query=821+SW+2nd+St+%2310+Miami+FL+33130', action:'Open in Maps', external:true },
+  { className:'contact-card-support', image:'/images/agency-team.png', icon:Clock3, label:'24/7 support', title:'Here when it matters.', note:'Facing an issue? Call our team any time.', href:'tel:+17865056525', action:'Call support' },
+  { className:'contact-card-phone', image:'/images/performance-marketing.png', icon:CalendarCheck, label:'Book by phone', title:'+1 (786) 505-6525', note:'A direct conversation is often the fastest way forward.', href:'tel:+17865056525', action:'Start a conversation' },
+  { className:'contact-card-email', image:'/images/brand-studio.png', icon:Mail, label:'Email our team', title:'Prefer to write?', note:'Send the context and we will respond thoughtfully.', href:'mailto:ruhan.syed@generationsfix.com', action:'Email GenerationsFix' }
 ];
 
 export default function Contact() {
@@ -15,11 +16,22 @@ export default function Contact() {
   const [message, setMessage] = useState('');
   async function submit(values) { try { const { data } = await api.post('/contact', values); setMessage(data.message); reset(); } catch (e) { setMessage(e.response?.data?.message || 'Unable to send your message.'); } }
   return <>
-    <PageHero eyebrow="Contact GenerationsFix" title="Let’s start with the real business question." description="Call, email, visit our Miami studio, or tell us what you are exploring through the form below." path="/contact" />
-    <section className="contact-details-section"><div className="container">
-      <div className="contact-card-grid">{contactCards.map(({ image, icon:Icon, label, title, href, note }) => <article className="contact-detail-card" key={label}><div className="contact-gif"><img src={image} alt="" /><span><Icon /></span></div><div><small>{label}</small>{href ? <a href={href}>{title}</a> : <address>{title}</address>}<p>{note}</p></div></article>)}</div>
-      <div className="contact-email-band"><div><span className="mail-gif"><img src="/images/contact-mail.gif" alt="" /></span><div><small>Email our team</small><h2>Prefer to write? We’re listening.</h2></div></div><div className="contact-email-links"><a href="mailto:ruhan.syed@generationsfix.com">ruhan.syed@generationsfix.com</a><a href="mailto:genfix427@gmail.com">genfix427@gmail.com</a></div></div>
+    <Seo title="Contact" description="Contact GenerationsFix in Miami by phone, email, or through our project enquiry form." path="/contact" />
+    <section className="contact-hero-premium">
+      <div className="contact-hero-image"><img src="/images/miami-hospitality.png" alt="Miami business owners and guests in a modern hospitality space" /><div /></div>
+      <div className="container contact-hero-content"><div><span className="eyebrow light">Contact GenerationsFix</span><h1>Good conversations<br />create <em>better growth.</em></h1><p>Bring us the business question, the next opportunity, or the challenge your team cannot quite unlock.</p><div className="contact-hero-actions"><a className="button button-coral" href="tel:+17865056525"><Phone /> Call +1 (786) 505-6525</a><a className="button button-ghost" href="mailto:ruhan.syed@generationsfix.com"><Mail /> Email our team</a></div></div></div>
+      <div className="contact-hero-note"><span>Miami, Florida</span><strong>Independent thinking.<br />Personal partnership.</strong></div>
+    </section>
+
+    <section className="section contact-bento-section"><div className="container">
+      <div className="contact-section-heading"><span className="eyebrow">Choose the easiest way to reach us</span><h2>Direct access.<br />No complicated handoffs.</h2><p>Call, email, visit the Miami studio, or send a project brief. Your message reaches the team responsible for moving it forward.</p></div>
+      <div className="contact-bento">{contactCards.map(({ className, image, icon:Icon, label, title, note, href, action, external }) => <article className={`contact-photo-card ${className}`} key={label}><img src={image} alt="" loading="lazy" /><div className="contact-photo-shade" /><div className="contact-photo-top"><span><Icon /></span><small>{label}</small></div><div className="contact-photo-copy"><h3>{title}</h3><p>{note}</p><a href={href} {...(external ? { target:'_blank', rel:'noreferrer' } : {})}>{action}<Plus /></a></div></article>)}</div>
+      <div className="contact-email-strip"><div><span><Mail /></span><div><small>Write to us directly</small><strong>Two inboxes. One responsive team.</strong></div></div><div><a href="mailto:ruhan.syed@generationsfix.com">ruhan.syed@generationsfix.com</a><a href="mailto:genfix427@gmail.com">genfix427@gmail.com</a></div></div>
     </div></section>
-    <section className="form-section standalone"><div className="container contact-layout"><div><span className="eyebrow">Send an enquiry</span><h2>Share the opportunity, challenge, or question.</h2><p>For project enquiries, partnerships, and general questions, use this form. For a detailed marketing request, the consultation form will help us respond faster.</p><div className="contact-direct"><a href="tel:+17865056525"><Phone /> Call +1 (786) 505-6525</a><a href="mailto:ruhan.syed@generationsfix.com"><Mail /> Email GenerationsFix</a></div></div><form className="consultation-form" onSubmit={handleSubmit(submit)}><label>Name<input required {...register('name')} autoComplete="name" /></label><label>Email<input required type="email" {...register('email')} autoComplete="email" /></label><label>Subject<input required {...register('subject')} /></label><label>Message<textarea required rows="6" {...register('message')} /></label><label className="consent"><input type="checkbox" required /> I agree to the privacy policy.</label>{message && <p className="form-note">{message}</p>}<button className="button" disabled={isSubmitting}>{isSubmitting ? 'Sending…' : 'Send message'}</button></form></div></section>
+
+    <section className="contact-form-premium"><div className="container contact-form-premium-grid">
+      <div className="contact-form-story"><img src="/images/growth-system.png" alt="Connected GenerationsFix growth system" loading="lazy" /><div className="contact-form-story-shade" /><div><span className="eyebrow light">Start with context</span><h2>Tell us what a meaningful next move looks like.</h2><p>For project enquiries, partnerships, and general questions, share the essentials below. We’ll review it and respond with a useful next step.</p><div className="contact-form-facts"><span><Clock3 /> 24/7 phone support</span><span><MapPin /> Miami, Florida</span></div></div></div>
+      <form className="consultation-form contact-form-elevated" onSubmit={handleSubmit(submit)}><div className="form-title"><small>Project enquiry</small><h2>How can we help?</h2><p>Fields marked with an asterisk are required.</p></div><div className="form-grid"><label>Full name *<input required {...register('name')} autoComplete="name" placeholder="Your name" /></label><label>Business email *<input required type="email" {...register('email')} autoComplete="email" placeholder="you@company.com" /></label><label className="full">Subject *<input required {...register('subject')} placeholder="What would you like to discuss?" /></label><label className="full">Message *<textarea required rows="6" {...register('message')} placeholder="Share the opportunity, challenge, timeline, or any context that would help us understand the request." /></label><label className="consent full"><input type="checkbox" required /> I agree to the privacy policy and consent to being contacted about this request.</label></div>{message && <p className="form-note">{message}</p>}<button className="button submit-button" disabled={isSubmitting}>{isSubmitting ? 'Sending…' : 'Send your enquiry'}</button></form>
+    </div></section>
   </>;
 }
