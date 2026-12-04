@@ -1,0 +1,2 @@
+import { render, screen } from '@testing-library/react'; import { MemoryRouter } from 'react-router-dom'; import { describe, expect, it } from 'vitest'; import Logo from './Logo';
+describe('Logo', () => { it('renders the brand name and home link', () => { render(<MemoryRouter><Logo /></MemoryRouter>); expect(screen.getByLabelText('GenerationsFix home')).toHaveAttribute('href', '/'); expect(screen.getByText('Generations')).toBeInTheDocument(); }); });

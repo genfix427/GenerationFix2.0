@@ -1,0 +1,3 @@
+import { ApiError } from '../utils/ApiError.js';
+export function notFound(req, _res, next) { next(new ApiError(404, `Route ${req.method} ${req.originalUrl} was not found.`)); }
+export function errorHandler(err, req, res, _next) { let status = err.status || 500; let message = err.message || 'An unexpected error occurred.'; if (err.name === 'ValidationError') { status = 422; message = 'Validation failed.'; } if (err.code === 11000) { status = 409; message = 'A record with this value already exists.'; } if (status >= 500) req.log?.error({ err, requestId: req.id }, 'request_failed'); res.status(status).json({ success: false, message: status >= 500 ? 'An unexpected error occurred.' : message, ...(err.details && { errors: err.details }), requestId: req.id }); }

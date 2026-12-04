@@ -1,0 +1,3 @@
+import jwt from 'jsonwebtoken'; import { env } from '../config/env.js'; import { ApiError } from '../utils/ApiError.js'; import User from '../models/User.js';
+export async function requireAuth(req, _res, next) { try { const token = req.cookies.gf_access; if (!token) throw new Error(); const payload = jwt.verify(token, env.JWT_ACCESS_SECRET); const user = await User.findById(payload.sub).select('-passwordHash'); if (!user || !user.active) throw new Error(); req.user = user; next(); } catch { next(new ApiError(401, 'Authentication is required.')); } }
+export const allowRoles = (...roles) => (req, _res, next) => roles.includes(req.user?.role) ? next() : next(new ApiError(403, 'You do not have permission to perform this action.'));

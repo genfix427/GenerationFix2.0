@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom'; import { ArrowRight } from 'lucide-react';
+import PageHero from '../components/PageHero'; import Reveal from '../components/Reveal'; import { services } from '../data/content';
+
+export default function Services() { return <><PageHero eyebrow="What we do" title="Expertise that works as one." description="Choose a focused engagement or connect multiple capabilities into one accountable growth program." path="/services" /><section className="section"><div className="container service-grid all-services">{services.map((service, i) => { const Icon = service.icon; return <Reveal key={service.slug} delay={(i % 3) * .04}><Link className="service-card" to={`/services/${service.slug}`}><span className="service-icon"><Icon /></span><small>{service.category}</small><h2>{service.title}</h2><p>{service.short}</p><span className="card-link">View details <ArrowRight /></span></Link></Reveal>; })}</div></section></>; }

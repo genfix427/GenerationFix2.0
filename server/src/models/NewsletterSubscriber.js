@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+const schema = new mongoose.Schema({ email:{type:String,required:true,unique:true,lowercase:true,index:true}, status:{type:String,enum:['pending','subscribed','unsubscribed','suppressed'],default:'subscribed',index:true}, source:{type:String,default:'website'}, consentAt:Date, consentIpHash:String, unsubscribeToken:{type:String,required:true,unique:true,select:false}, segments:[String], unsubscribedAt:Date },{timestamps:true}); export default mongoose.model('NewsletterSubscriber',schema);
