@@ -1,6 +1,6 @@
 # GenerationsFix
 
-A production-oriented MERN application for a Miami digital growth agency. It includes an independent public website, standalone admin application, secure REST API, 16 service journeys, validated enquiry and newsletter flows, secure cookie authentication, role-aware admin operations, activity logging, and Brevo SMTP support.
+A production-oriented MERN application for a Miami digital growth agency. It includes an independent public website, a role-based CRM and administration application, secure REST API, 16 service journeys, validated enquiry and newsletter flows, secure cookie authentication, activity logging, and Brevo SMTP support.
 
 ## Workspace structure
 
@@ -20,7 +20,7 @@ A production-oriented MERN application for a Miami digital growth agency. It inc
 1. Install Node.js 20+ and MongoDB locally, or create a MongoDB Atlas database.
 2. Copy `.env.example` to `.env` at the repository root and replace all required values. Never commit `.env`.
 3. Install dependencies: `npm install`
-4. Seed services and the first administrator: `npm run seed`
+4. Seed services and the first CEO administrator: `npm run seed`
 5. Start all applications: `npm run dev`
 6. Open:
    - Public website: `http://localhost:5173`
@@ -28,6 +28,13 @@ A production-oriented MERN application for a Miami digital growth agency. It inc
    - API documentation: `http://localhost:5000/api/docs`
 
 Both frontend applications proxy `/api` to the Express server during development. If either frontend runs on another origin, add its exact origin to `CLIENT_URL`; comma-separated origins are supported.
+
+## CRM roles and workflow
+
+- **CEO admin** — organization-wide project visibility, project creation and editing, employee account management, task/todo assignment, contribution review, and website growth operations.
+- **Employee admin** — project creation, access to created or assigned projects, dated contribution logging, and status updates for assigned tasks and todos.
+- Every CRM mutation is validated on the API and recorded in the activity log. Employee permissions are enforced server-side.
+- Projects include client context, members, schedule, priority, progress, budget, task board, and a date-wise contribution timeline.
 
 ## External services
 
