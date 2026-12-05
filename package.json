@@ -15,6 +15,10 @@
     "concurrently": "^9.2.1",
     "rollup": "npm:@rollup/wasm-node@^4.70.0"
   },
+  "optionalDependencies": {
+    "@tailwindcss/oxide-linux-x64-gnu": "4.3.5",
+    "lightningcss-linux-x64-gnu": "1.33.0"
+  },
   "engines": {
     "node": ">=24.11.0 <25"
   }
