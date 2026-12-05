@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: generationsfix
+    runtime: node
+    region: virginia
+    plan: free
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run build && npm run test:ci && npm prune --omit=dev
+    startCommand: npm start
+    initialDeployHook: npm run seed
+    healthCheckPath: /api/v1/health
+    maxShutdownDelaySeconds: 30
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: VITE_API_URL
+        value: /api/v1
+      - key: VITE_ADMIN_URL
+        value: /admin/
+      - key: VITE_SITE_URL
+        fromService:
+          name: generationsfix
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CLIENT_URL
+        fromService:
+          name: generationsfix
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: GenerationsFix
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: ADMIN_NOTIFICATION_EMAIL
+        sync: false

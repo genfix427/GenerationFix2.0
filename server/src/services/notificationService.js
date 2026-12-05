@@ -17,6 +17,11 @@ export function attachNotificationStream(userId,response){
   return()=>{const active=streams.get(key);active?.delete(response);if(!active?.size)streams.delete(key);};
 }
 
+export function closeNotificationStreams(){
+  for(const clients of streams.values())for(const response of clients){try{response.end();}catch{}}
+  streams.clear();
+}
+
 export async function notifyUsers({recipients,exclude=[],actor,type='system',severity='info',title,message,link='/',entityType,entityId}){
   const excluded=new Set(exclude.filter(Boolean).map(String));
   const ids=[...new Set((recipients||[]).filter(Boolean).map(String))].filter(id=>!excluded.has(id));

@@ -13,11 +13,11 @@ A production-oriented MERN application for a Miami digital growth agency. It inc
 - React 19, Vite 7, Tailwind CSS 4, Framer Motion, React Router, React Hook Form, Zod
 - Node.js, Express 5, MongoDB/Mongoose, JWT HTTP-only cookies
 - Helmet, strict CORS, request limits, throttling, validation, and audit logs
-- Brevo SMTP through Nodemailer; Cloudinary dependency included for the media phase
+- Brevo transactional email over HTTPS, with SMTP as an optional local/paid-host fallback
 
 ## Local setup
 
-1. Install Node.js 20+ and MongoDB locally, or create a MongoDB Atlas database.
+1. Install Node.js 24 LTS and MongoDB locally, or create a MongoDB Atlas database.
 2. Copy `.env.example` to `.env` at the repository root and replace all required values. Never commit `.env`.
 3. Install dependencies: `npm install`
 4. Seed services and the first CEO administrator: `npm run seed`
@@ -46,11 +46,7 @@ Create a least-privilege database user, restrict Atlas network access, and set `
 
 ### Brevo
 
-Create an authenticated sender, then set `BREVO_SMTP_USER`, `BREVO_SMTP_KEY`, `MAIL_FROM_ADDRESS`, and `ADMIN_NOTIFICATION_EMAIL`. Credentials remain server-side. When credentials are absent locally, records are stored and email delivery is safely skipped.
-
-### Cloudinary
-
-Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`. The secret must remain on the server. Restrict uploads by MIME type, content signature, and size before enabling media-library uploads.
+Create and verify a sender, then set `BREVO_API_KEY`, `MAIL_FROM_ADDRESS`, and `ADMIN_NOTIFICATION_EMAIL`. The HTTPS API works on Render's Free plan, which blocks outbound SMTP ports. SMTP credentials remain supported as a fallback on hosts that allow them. When no email transport is configured, records are still stored and email delivery is safely skipped.
 
 ## Commands
 
@@ -67,6 +63,27 @@ Set `NODE_ENV=production`, use long random JWT secrets, enforce HTTPS, configure
 The public client, admin app, and API can alternatively be deployed separately. When using static hosts, configure SPA rewrites to each application’s `index.html` and set `VITE_API_URL` and `VITE_ADMIN_URL` appropriately.
 
 Use a process manager or container platform with the `/api/v1/health` probe, graceful termination, centralized logs, and secret injection. Keep the database and SMTP providers outside the application container.
+
+## Deploy to Render
+
+The repository includes a production Blueprint at `render.yaml`. It builds both Vite applications, serves them from the Express web service, checks MongoDB readiness, creates the first CEO account during the initial deployment, and generates the JWT secret inside Render.
+
+1. Push this repository to GitHub, GitLab, or Bitbucket. Do not commit `.env`.
+2. In Render, choose **New > Blueprint**, connect the repository, and select `render.yaml`.
+3. Enter the prompted values:
+   - `MONGODB_URI`: your MongoDB Atlas connection string, including the database name.
+   - `ADMIN_EMAIL`: the initial CEO login email.
+   - `ADMIN_PASSWORD`: a unique password with at least 12 characters.
+   - `BREVO_API_KEY`: a Brevo API key for transactional email.
+   - `MAIL_FROM_ADDRESS`: a sender already verified in Brevo.
+   - `ADMIN_NOTIFICATION_EMAIL`: the inbox that receives new-enquiry notices.
+4. After Render creates the service, open **Connect > Outbound**, copy every displayed CIDR range, and add those ranges to MongoDB Atlas **Network Access**. Use a least-privilege Atlas database user. If the first deploy cannot reach Atlas, add the ranges and retry the deploy.
+5. Deploy the Blueprint. The health check must pass at `/api/v1/health` before Render sends traffic to the new version.
+6. Sign in at `https://YOUR-SERVICE.onrender.com/admin/login`. After the first successful deployment, remove `ADMIN_PASSWORD` from the Render environment; the idempotent seed does not replace an existing password.
+
+The Blueprint uses Render's Free plan for an easy first deployment. Free services can sleep after inactivity and should be upgraded for a customer-facing production workload. It is pinned to one instance because live notification delivery currently uses an in-process SSE connection registry. If you later scale to multiple instances, add a shared Redis-compatible pub/sub layer first.
+
+When attaching `generationsfix.com`, update `VITE_SITE_URL` to `https://generationsfix.com` and rebuild so canonical SEO URLs use the custom domain. Same-origin API requests on the custom domain are accepted automatically.
 
 ## Security notes
 

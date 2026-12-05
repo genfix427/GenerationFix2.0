@@ -7,6 +7,7 @@
     "dev": "concurrently -n web,admin,api -c cyan,yellow,magenta \"npm run dev -w client\" \"npm run dev -w admin\" \"npm run dev -w server\"",
     "build": "npm run build -w client && npm run build -w admin && npm run build -w server",
     "test": "npm run test -w client && npm run test -w admin && npm run test -w server",
+    "test:ci": "node scripts/test-ci.cjs",
     "seed": "npm run seed -w server",
     "start": "npm run start -w server"
   },
@@ -15,6 +16,6 @@
     "rollup": "npm:@rollup/wasm-node@^4.70.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24.11.0 <25"
   }
 }
