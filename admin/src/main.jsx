@@ -18,9 +18,10 @@ const NewsletterAdmin = lazy(() => import('./pages/NewsletterAdmin'));
 const ServicesAdmin = lazy(() => import('./pages/ServicesAdmin'));
 const ActivityAdmin = lazy(() => import('./pages/ActivityAdmin'));
 const Notifications = lazy(() => import('./pages/Notifications'));
+const routerBase = import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL.replace(/\/$/, '');
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode><AppErrorBoundary><BrowserRouter basename="/admin"><Suspense fallback={<div className="admin-boot">Loading GenerationsFix Admin…</div>}><Routes>
+  <React.StrictMode><AppErrorBoundary><BrowserRouter basename={routerBase}><Suspense fallback={<div className="admin-boot">Loading GenerationsFix Admin…</div>}><Routes>
     <Route path="login" element={<AdminLogin />} />
     <Route element={<AdminLayout />}>
       <Route index element={<Dashboard />} />
