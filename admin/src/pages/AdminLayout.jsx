@@ -23,7 +23,7 @@ export default function AdminLayout(){
   const notificationState=useMemo(()=>({items:notifications,unread,status:liveStatus,refresh:refreshNotifications,markRead,markAll,remove:removeNotification}),[notifications,unread,liveStatus,refreshNotifications,markRead,markAll,removeNotification]);
   const context=useMemo(()=>({user,isCeo:executive,notificationState}),[user,executive,notificationState]);
 
-  useEffect(()=>{api.get('/auth/me').then(response=>setUser(response.data.data)).catch(()=>setAuthError(true));},[]);
+  useEffect(()=>{let active=true;api.get('/auth/me').then(response=>{const authenticatedUser=response.data?.data;if(!authenticatedUser?.id&&!authenticatedUser?._id)throw new Error('Invalid authentication response.');if(active)setUser(authenticatedUser);}).catch(()=>{if(active)setAuthError(true);});return()=>{active=false;};},[]);
   useEffect(()=>{document.body.classList.toggle('admin-dark',dark);localStorage.setItem('admin-theme',dark?'dark':'light');return()=>document.body.classList.remove('admin-dark');},[dark]);
   useEffect(()=>{setOpen(false);setNotificationOpen(false);},[location.pathname]);
   useEffect(()=>{if(authError)navigate('/login',{replace:true});},[authError,navigate]);
