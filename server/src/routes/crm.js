@@ -195,6 +195,51 @@ router.delete('/tasks/:id',allowRoles('ceo','admin'),asyncHandler(async(req,res)
   if(!task)throw new ApiError(404,'Task not found.');await audit(req.user,'crm.task.delete','ProjectTask',task._id);success(res,null,'Task deleted.');
 }));
 
+router.get('/employees',allowRoles('ceo','admin'),asyncHandler(async(_req,res)=>{
+  const employees=await User.find({role:'employee'}).select('name email role jobTitle avatarColor active lastLoginAt createdAt').sort({active:-1,name:1}).lean();
+  if(!employees.length)return success(res,[]);
+  const ids=employees.map(employee=>employee._id);const now=new Date();
+  const [taskStats,contributionStats,projectStats]=await Promise.all([
+    ProjectTask.aggregate([
+      {$match:{assignedTo:{$in:ids}}},
+      {$group:{_id:'$assignedTo',total:{$sum:1},done:{$sum:{$cond:[{$eq:['$status','done']},1,0]}},inProgress:{$sum:{$cond:[{$eq:['$status','in-progress']},1,0]}},review:{$sum:{$cond:[{$eq:['$status','review']},1,0]}},overdue:{$sum:{$cond:[{$and:[{$ne:['$status','done']},{$ne:['$dueDate',null]},{$lt:['$dueDate',now]}]},1,0]}},lastAssignedAt:{$max:'$createdAt'}}}
+    ]),
+    ProjectUpdate.aggregate([
+      {$match:{author:{$in:ids}}},
+      {$group:{_id:'$author',hours:{$sum:'$hours'},contributions:{$sum:1},lastContributionAt:{$max:'$workDate'}}}
+    ]),
+    Project.aggregate([
+      {$match:{members:{$in:ids}}},{$unwind:'$members'},{$match:{members:{$in:ids}}},
+      {$group:{_id:'$members',total:{$sum:1},active:{$sum:{$cond:[{$eq:['$status','active']},1,0]}},averageProgress:{$avg:'$progress'}}}
+    ])
+  ]);
+  const byId=items=>new Map(items.map(item=>[String(item._id),item]));const tasksByEmployee=byId(taskStats);const contributionsByEmployee=byId(contributionStats);const projectsByEmployee=byId(projectStats);
+  success(res,employees.map(employee=>{
+    const tasks=tasksByEmployee.get(String(employee._id))||{};const contributions=contributionsByEmployee.get(String(employee._id))||{};const projects=projectsByEmployee.get(String(employee._id))||{};
+    const total=tasks.total||0;const done=tasks.done||0;
+    return {...employee,metrics:{tasks:{total,done,inProgress:tasks.inProgress||0,review:tasks.review||0,overdue:tasks.overdue||0,completionRate:total?Math.round(done/total*100):0,lastAssignedAt:tasks.lastAssignedAt||null},projects:{total:projects.total||0,active:projects.active||0,averageProgress:projects.total?Math.round(projects.averageProgress||0):0},contributions:{total:contributions.contributions||0,hours:contributions.hours||0,lastContributionAt:contributions.lastContributionAt||null}}};
+  }));
+}));
+
+router.get('/employees/:id',allowRoles('ceo','admin'),asyncHandler(async(req,res)=>{
+  assertId(req.params.id);
+  const employee=await User.findOne({_id:req.params.id,role:'employee'}).select('name email role jobTitle avatarColor active lastLoginAt createdAt updatedAt').lean();
+  if(!employee)throw new ApiError(404,'Employee not found.');
+  const [tasks,contributions,projects,activity]=await Promise.all([
+    ProjectTask.find({assignedTo:employee._id}).sort({status:1,dueDate:1,createdAt:-1}).populate('project','name code status progress').populate('createdBy','name').lean(),
+    ProjectUpdate.find({author:employee._id}).sort({workDate:-1,createdAt:-1}).populate('project','name code status').lean(),
+    Project.find({$or:[{members:employee._id},{createdBy:employee._id}]}).sort({status:1,updatedAt:-1}).select('name code description client status priority progress startDate dueDate members createdBy updatedAt').lean(),
+    ActivityLog.find({actor:employee._id}).sort({createdAt:-1}).limit(200).select('action entityType entityId metadata createdAt').lean()
+  ]);
+  const now=new Date();const thirtyDaysAgo=new Date(now);thirtyDaysAgo.setDate(thirtyDaysAgo.getDate()-30);
+  const taskCounts=tasks.reduce((counts,task)=>{counts[task.status]=(counts[task.status]||0)+1;return counts;},{});const totalTasks=tasks.length;const completedTasks=taskCounts.done||0;
+  const overdueTasks=tasks.filter(task=>task.status!=='done'&&task.dueDate&&new Date(task.dueDate)<now).length;
+  const totalHours=contributions.reduce((sum,item)=>sum+(item.hours||0),0);const last30Hours=contributions.filter(item=>new Date(item.workDate)>=thirtyDaysAgo).reduce((sum,item)=>sum+(item.hours||0),0);
+  const categories=contributions.reduce((items,item)=>{items[item.category]=(items[item.category]||0)+(item.hours||0);return items;},{});
+  const activeProjects=projects.filter(project=>project.status==='active').length;const averageProgress=projects.length?Math.round(projects.reduce((sum,project)=>sum+(project.progress||0),0)/projects.length):0;
+  success(res,{employee,metrics:{tasks:{total:totalTasks,done:completedTasks,todo:taskCounts.todo||0,inProgress:taskCounts['in-progress']||0,review:taskCounts.review||0,overdue:overdueTasks,completionRate:totalTasks?Math.round(completedTasks/totalTasks*100):0},contributions:{total:contributions.length,hours:totalHours,last30Hours,categories,lastContributionAt:contributions[0]?.workDate||null},projects:{total:projects.length,active:activeProjects,averageProgress}},tasks,contributions,projects,activity});
+}));
+
 router.get('/team',asyncHandler(async(_req,res)=>{
   const users=await User.find({role:{$in:['ceo','employee','admin']}}).select('name email role jobTitle avatarColor active lastLoginAt createdAt').sort({active:-1,name:1}).lean();
   success(res,users.map(user=>({...user,role:user.role==='admin'?'ceo':user.role})));

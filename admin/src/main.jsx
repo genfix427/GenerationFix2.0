@@ -11,6 +11,8 @@ const Projects = lazy(() => import('./pages/Projects'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Tasks = lazy(() => import('./pages/Tasks'));
 const Team = lazy(() => import('./pages/Team'));
+const Employees = lazy(() => import('./pages/Employees'));
+const EmployeeDetail = lazy(() => import('./pages/EmployeeDetail'));
 const WebsiteOverview = lazy(() => import('./pages/WebsiteOverview'));
 const EnquiriesAdmin = lazy(() => import('./pages/EnquiriesAdmin'));
 const ContactsAdmin = lazy(() => import('./pages/ContactsAdmin'));
@@ -30,6 +32,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <Route path="tasks" element={<Tasks />} />
       <Route path="team" element={<Team />} />
       <Route path="users" element={<Team />} />
+      <Route path="employees" element={<Employees />} />
+      <Route path="employees/:id" element={<EmployeeDetail />} />
       <Route path="website" element={<WebsiteOverview />} />
       <Route path="enquiries" element={<EnquiriesAdmin />} />
       <Route path="contacts" element={<ContactsAdmin />} />
