@@ -199,3 +199,124 @@ img { max-width:100%; }
 .article-image { max-width:1050px; margin-top:70px; }
 .article-image img { display:block; width:100%; max-height:620px; object-fit:cover; }
 @media (max-width:760px) { .html-sitemap { grid-template-columns:1fr; gap:50px; }.post-card>img { height:190px; } }
+
+/* Miami market, conversion and accessibility refinements */
+body { overflow-x:clip; }
+.skip-link { position:fixed; z-index:1000; top:10px; left:10px; padding:12px 16px; border-radius:6px; background:var(--coral); color:var(--navy); font-weight:800; transform:translateY(-160%); transition:transform .2s; }
+.skip-link:focus { transform:translateY(0); }
+.mobile-lead-bar { display:none; }
+.mobile-nav-phone { color:var(--ocean); font-weight:800!important; }
+.footer-local { display:block; max-width:340px; color:#6de1dc; font-size:.72rem; line-height:1.6; }
+.consent span { font-weight:500; }
+.consent a { color:var(--ocean); font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+.newsletter .consent a { color:#6de1dc; }
+.consultation-form>label,.form-grid label { font-size:.875rem; }
+.consultation-form input,.consultation-form textarea,.consultation-form select { font-size:.95rem; }
+.form-note { font-size:.84rem; line-height:1.5; }
+
+.miami-market-section { background:#eef4f1; }
+.miami-market-grid { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:80px; align-items:center; }
+.miami-market-image { min-height:660px; position:relative; overflow:hidden; }
+.miami-market-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.miami-market-image:after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,rgba(4,23,34,.72),transparent 55%); }
+.miami-market-image>span { position:absolute; z-index:1; left:28px; bottom:26px; display:flex; align-items:center; gap:8px; color:white; font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+.miami-market-image svg { width:18px; color:var(--aqua); }
+.miami-market-copy h2 { margin:0 0 24px; font-size:clamp(2.6rem,4.2vw,4.5rem); line-height:1.02; letter-spacing:-.06em; }
+.miami-market-copy>p:not(.lead) { color:var(--muted); line-height:1.8; }
+.miami-market-points { display:grid; gap:12px; margin:28px 0; }
+.miami-market-points span { display:flex; align-items:center; gap:11px; font-size:.86rem; font-weight:800; }
+.miami-market-points svg { width:19px; color:var(--ocean); }
+.miami-area-list { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; }
+.miami-area-list span { padding:8px 11px; border:1px solid #c7d8d5; border-radius:999px; background:rgba(255,255,255,.65); color:#36535e; font-size:.7rem; font-weight:800; }
+.next-step-section { background:#f8faf8; }
+.next-step-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.next-step-grid article { min-height:300px; padding:34px; background:white; border:1px solid var(--line); }
+.next-step-grid article>span { width:52px; height:52px; display:grid; place-items:center; background:#e7f6f4; color:var(--ocean); }
+.next-step-grid svg { width:23px; }
+.next-step-grid h3 { margin:38px 0 12px; font-size:1.35rem; letter-spacing:-.035em; }
+.next-step-grid p { color:var(--muted); line-height:1.75; font-size:.86rem; }
+.next-step-section .center-action { margin-top:34px; }
+
+.services-local-intro { max-width:850px; margin:35px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.8; }
+.image-service-row { grid-template-columns:150px 1fr 80px; }
+.service-miami-lens { background:var(--coral); color:var(--navy); }
+.service-miami-lens .container { min-height:112px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:34px; }
+.service-miami-lens span { display:flex; align-items:center; gap:9px; font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+.service-miami-lens svg { width:19px; }
+.service-miami-lens p { margin:0; max-width:720px; font-size:.83rem; line-height:1.65; }
+.service-miami-lens a { font-size:.76rem; font-weight:800; text-decoration:underline; text-underline-offset:4px; white-space:nowrap; }
+
+.approach-section { background:#f5f8f6; }
+.approach-pillar-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.approach-pillar-grid article { min-height:350px; padding:38px; background:white; border:1px solid var(--line); }
+.approach-pillar-grid article>span { width:56px; height:56px; display:grid; place-items:center; color:var(--ocean); background:#e7f6f4; }
+.approach-pillar-grid svg { width:25px; }
+.approach-pillar-grid h3 { margin:48px 0 14px; font-size:1.45rem; letter-spacing:-.04em; }
+.approach-pillar-grid p { color:var(--muted); line-height:1.75; }
+.work-rhythm-grid { display:grid; grid-template-columns:.82fr 1.18fr; gap:95px; align-items:start; }
+.work-rhythm-grid>div:first-child { position:sticky; top:120px; }
+.work-rhythm h2 { margin:0 0 22px; font-size:clamp(2.6rem,4vw,4.4rem); line-height:1.03; letter-spacing:-.06em; }
+.work-rhythm-grid>div:first-child p { color:#9fb3bc; line-height:1.8; margin-bottom:30px; }
+.work-rhythm-list article { display:grid; grid-template-columns:44px 1fr; gap:22px; padding:29px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+.work-rhythm-list article>svg { color:var(--aqua); }
+.work-rhythm-list h3 { margin:0 0 9px; }
+.work-rhythm-list p { margin:0; color:#96adb6; line-height:1.7; font-size:.86rem; }
+.honest-work-note { text-align:center; }
+.honest-work-note .container { max-width:850px; }
+.honest-work-note h2 { margin:0 0 20px; font-size:clamp(2.5rem,4vw,4.2rem); letter-spacing:-.055em; }
+.honest-work-note p { color:var(--muted); line-height:1.8; margin:0 auto 30px; }
+
+.industry-page-lead .container p { max-width:720px; margin:18px 0 0; color:#d0dee2; line-height:1.7; }
+.industry-location { display:block; margin-bottom:10px; color:var(--ocean); font-size:.66rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.industry-image-cards article>div:last-child .button { margin-top:9px; }
+.industry-service-area { padding:85px 0; color:white; background:linear-gradient(120deg,#0b5264,#087785); }
+.industry-service-area .container { display:grid; grid-template-columns:1.2fr .8fr auto; gap:55px; align-items:center; }
+.industry-service-area h2 { margin:0; font-size:clamp(2.3rem,3.8vw,4rem); line-height:1.05; letter-spacing:-.055em; }
+.industry-service-area p { color:#c4dddf; line-height:1.75; }
+
+@media (max-width:1024px) {
+  .miami-market-grid,.work-rhythm-grid { gap:50px; }
+  .miami-market-image { min-height:570px; }
+  .approach-pillar-grid { grid-template-columns:1fr 1fr; }
+  .approach-pillar-grid>div:last-child { grid-column:1/-1; }
+  .industry-service-area .container { grid-template-columns:1fr 1fr; }
+  .industry-service-area .button { justify-self:start; }
+}
+
+@media (max-width:760px) {
+  body { padding-bottom:68px; }
+  .mobile-lead-bar { position:fixed; z-index:60; inset:auto 0 0; display:grid; grid-template-columns:.8fr 1.2fr; min-height:68px; background:var(--navy); box-shadow:0 -8px 30px rgba(4,20,31,.18); }
+  .mobile-lead-bar a { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 9px; color:white; font-size:.76rem; font-weight:800; text-align:center; }
+  .mobile-lead-bar a:last-child { color:var(--navy); background:var(--coral); }
+  .mobile-lead-bar svg { width:18px; }
+  .mobile-nav { max-height:calc(100vh - 68px); overflow-y:auto; }
+  .mobile-nav-phone { min-height:48px; display:flex; align-items:center; }
+  .hero-actions { flex-direction:column; align-items:stretch; max-width:420px; }
+  .hero-actions .button { width:100%; }
+  .hero-proof { flex-direction:column; gap:10px; }
+  .miami-market-grid { grid-template-columns:1fr; gap:45px; }
+  .miami-market-image { min-height:470px; }
+  .next-step-grid,.approach-pillar-grid { grid-template-columns:1fr; }
+  .approach-pillar-grid>div:last-child { grid-column:auto; }
+  .next-step-grid article,.approach-pillar-grid article { min-height:0; }
+  .image-service-row { grid-template-columns:100px 1fr; }
+  .service-miami-lens .container { grid-template-columns:1fr; gap:13px; padding-block:28px; }
+  .service-miami-lens span,.service-miami-lens a { white-space:normal; }
+  .work-rhythm-grid { grid-template-columns:1fr; gap:50px; }
+  .work-rhythm-grid>div:first-child { position:static; }
+  .industry-service-area .container { grid-template-columns:1fr; gap:24px; }
+  .industry-service-area p { margin:0; }
+}
+
+@media (max-width:520px) {
+  .container { width:min(100% - 28px,1180px); }
+  .section { padding:80px 0; }
+  .miami-market-image { min-height:400px; }
+  .miami-market-copy h2 { font-size:2.65rem; }
+  .next-step-grid article,.approach-pillar-grid article { padding:28px; }
+  .image-service-row { grid-template-columns:78px 1fr; gap:13px; }
+  .image-service-main h2 { font-size:1.08rem; }
+  .image-service-thumb { height:78px; }
+  .industry-service-area { padding:65px 0; }
+  .work-rhythm-list article { grid-template-columns:34px 1fr; gap:14px; }
+}

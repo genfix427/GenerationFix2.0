@@ -102,7 +102,7 @@ function replaceSeoHead(html, head) {
     .replace(/\s*<meta\s+(?:name|property)="(?:description|robots|googlebot|author|og:[^"]+|twitter:[^"]+|article:[^"]+)"[^>]*>/gi, '')
     .replace(/\s*<link\s+rel="canonical"[^>]*>/gi, '')
     .replace(/\s*<script[^>]*data-generationsfix-schema[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace('</head>', `    ${head}\n  </head>`);
+    .replace('</head>', () => `    ${head}\n  </head>`);
 }
 
 async function writePage(path, initialData = {}, post = null) {
@@ -110,7 +110,7 @@ async function writePage(path, initialData = {}, post = null) {
   const body = render(path, initialData);
   const initialScript = `<script>window.__INITIAL_DATA__=${safeJson({ path, ...initialData })}</script>`;
   let html = replaceSeoHead(template, headFor(path, metadata));
-  html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>${initialScript}`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>${initialScript}`);
   const output = path === '/' ? join(distDir, 'index.html') : join(distDir, path.slice(1), 'index.html');
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, html);
@@ -134,7 +134,7 @@ await writeFile(join(distDir, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow:
 
 const notFoundBody = render('/404');
 let notFoundHtml = replaceSeoHead(template, headFor('/404', { title: 'Page not found', description: 'The requested page could not be found.', noIndex: true, schemas: [] }));
-notFoundHtml = notFoundHtml.replace('<div id="root"></div>', `<div id="root">${notFoundBody}</div><script>window.__INITIAL_DATA__={"path":"/404"}</script>`);
+notFoundHtml = notFoundHtml.replace('<div id="root"></div>', () => `<div id="root">${notFoundBody}</div><script>window.__INITIAL_DATA__={"path":"/404"}</script>`);
 await writeFile(join(distDir, '404.html'), notFoundHtml);
 await rm(join(clientRoot, '.seo-ssr'), { recursive: true, force: true });
 console.log(`[seo] Prerendered ${staticPrerenderPaths.length + servicePaths.length + posts.length} routes and generated ${sitemapEntries.length} sitemap URLs.`);

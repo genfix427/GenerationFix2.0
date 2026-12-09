@@ -4,7 +4,7 @@ import { services } from '../data/content';
 
 const mainLinks = [
   ['Home', '/'], ['Services', '/services/'], ['About', '/about/'], ['Industries', '/industries/'],
-  ['Our work', '/work/'], ['Engagements & pricing', '/pricing/'], ['Insights', '/blog/'],
+  ['How we work', '/work/'], ['Engagements & pricing', '/pricing/'], ['Insights', '/blog/'],
   ['Contact', '/contact/'], ['Free consultation', '/consultation/']
 ];
 

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check, ChevronDown, Layers3, Plus, Sparkles } from 'lucide-react';
+import { Building2, CalendarCheck, Check, ChevronDown, Layers3, MapPin, Plus, Route, SearchCheck, Sparkles } from 'lucide-react';
 import Seo from '../components/Seo';
 import Reveal from '../components/Reveal';
 import Newsletter from '../components/Newsletter';
@@ -18,6 +18,14 @@ const disciplines = [
   ['04', 'Technology', 'Connect the experience, data, and automation behind sustainable growth.']
 ];
 
+const miamiAreas = ['Brickell', 'Downtown Miami', 'Coral Gables', 'Doral', 'Wynwood', 'Miami Beach', 'Kendall', 'Aventura'];
+
+const nextSteps = [
+  { icon: CalendarCheck, title: 'Share the business context', text: 'Tell us what you are trying to change, where growth is stalling, and what a useful outcome would look like.' },
+  { icon: SearchCheck, title: 'Get a focused point of view', text: 'We review the opportunity, ask the right questions, and identify the highest-leverage place to begin.' },
+  { icon: Route, title: 'Leave with a clear next move', text: 'If there is a strong fit, we recommend a practical scope, operating rhythm, and measurement plan.' }
+];
+
 export default function Home() {
   return <>
     <Seo path="/" />
@@ -26,11 +34,11 @@ export default function Home() {
       <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
       <div className="container hero-content">
         <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>
-          <span className="hero-kicker"><i /> Independent digital growth studio · Miami</span>
-          <h1>Make your brand<br />impossible to <em>ignore.</em></h1>
-          <p>GenerationsFix is a Miami digital marketing agency connecting strategy, creative, media, and technology into one decisive growth system for businesses ready to move.</p>
-          <div className="hero-actions"><Link className="button button-coral" to="/consultation/">Plan your next move</Link><Link className="button button-ghost" to="/services/">Explore our expertise</Link></div>
-          <div className="hero-proof"><span><Check /> Senior strategic partnership</span><span><Check /> One connected team</span></div>
+          <span className="hero-kicker"><i /> Miami digital marketing agency</span>
+          <h1>Turn local attention<br />into <em>real growth.</em></h1>
+          <p>GenerationsFix helps Miami businesses become easier to find, easier to trust, and easier to choose through connected strategy, creative, media, and technology.</p>
+          <div className="hero-actions"><Link className="button button-coral" to="/consultation/">Request a free strategy call</Link><Link className="button button-ghost" to="/services/">Explore Miami growth services</Link></div>
+          <div className="hero-proof"><span><Check /> Miami-based partnership</span><span><Check /> Senior-led, connected execution</span></div>
         </motion.div>
       </div>
       <motion.aside className="hero-insight-card" initial={false} animate={{ opacity: 1, x: 0 }} transition={{ delay: .35, duration: .8 }}>
@@ -44,6 +52,11 @@ export default function Home() {
     <section id="story" className="section story-section"><div className="container story-grid">
       <Reveal className="story-copy"><span className="eyebrow">A different kind of agency partner</span><h2>Big-agency thinking.<br /><em>Built to move faster.</em></h2><p className="lead">The strongest growth does not come from doing more. It comes from seeing the whole system clearly—and making a few smart moves work together.</p><Link className="editorial-link" to="/about/">Meet GenerationsFix <Plus /></Link></Reveal>
       <Reveal className="story-visual" delay={.1}><img src="/images/agency-team.webp" alt="Creative and strategy team collaborating in a Miami studio" loading="lazy" /><div className="story-caption"><small>One integrated team</small><strong>Strategy · Creative · Media · Technology</strong></div><div className="story-stamp"><Layers3 /><span>Built<br />together</span></div></Reveal>
+    </div></section>
+
+    <section className="section miami-market-section"><div className="container miami-market-grid">
+      <Reveal className="miami-market-image"><img src="/images/miami-hospitality.webp" alt="Miami business district and hospitality market" loading="lazy" /><span><MapPin /> Miami, Florida</span></Reveal>
+      <Reveal className="miami-market-copy" delay={.08}><span className="eyebrow">Built for the Miami market</span><h2>Local context should shape the growth plan.</h2><p className="lead">Miami is a relationship-driven, mobile-first market where local visibility and brand trust often determine who gets the call.</p><p>We connect local SEO, paid demand, reputation, content, web experience, and follow-up so prospective customers receive one clear reason to choose your business.</p><div className="miami-market-points"><span><SearchCheck /> Win high-intent local discovery</span><span><Building2 /> Build credibility before the first conversation</span><span><Route /> Connect the click to accountable follow-up</span></div><div className="miami-area-list" aria-label="Miami service areas">{miamiAreas.map((area) => <span key={area}>{area}</span>)}</div><Link className="button button-outline" to="/contact/">Talk with our Miami team</Link></Reveal>
     </div></section>
 
     <section className="section capability-showcase"><div className="container">
@@ -62,6 +75,8 @@ export default function Home() {
     <section className="dark-section section principles-v2"><div className="container"><div className="section-heading light editorial-heading"><div><span className="eyebrow light">How we create momentum</span><h2>A clear operating rhythm,<br />from question to growth.</h2></div><p>Strategy stays close to the work. Learning stays close to every decision.</p></div><div className="process-gallery">{process.map(([title, text], i) => <Reveal key={title} delay={i * .05}><article><div className="process-photo"><img src={[serviceImages[4], serviceImages[2], serviceImages[0], serviceImages[1]][i]} alt="" loading="lazy" /><span>0{i + 1}</span></div><h3>{title}</h3><p>{text}</p></article></Reveal>)}</div></div></section>
 
     <section className="section industry-editorial"><div className="container"><div className="section-heading editorial-heading"><div><span className="eyebrow">Markets we understand</span><h2>Local context.<br />Category intelligence.</h2></div><p>The customer journey changes by industry. The quality of the strategy should change with it.</p></div><div className="industry-visual-grid"><Link className="industry-hero-card" to="/industries/"><img src="/images/miami-hospitality.webp" alt="Independent Miami hospitality business welcoming guests" loading="lazy" /><div><small>Featured perspective</small><h3>{industries[0]}</h3><p>Build preference before the booking—and a relationship after the visit.</p></div></Link><div className="industry-compact-list">{industries.slice(1).map((industry, i) => <Link key={industry} to="/industries/"><span>0{i + 2}</span><strong>{industry}</strong><Plus /></Link>)}</div></div></div></section>
+
+    <section className="section next-step-section"><div className="container"><div className="section-heading editorial-heading"><div><span className="eyebrow">A useful first conversation</span><h2>Know exactly what happens next.</h2></div><p>No generic pitch deck and no pressure. Start with the business question and receive a direct recommendation.</p></div><div className="next-step-grid">{nextSteps.map(({ icon: Icon, title, text }) => <Reveal key={title}><article><span><Icon /></span><h3>{title}</h3><p>{text}</p></article></Reveal>)}</div><div className="center-action"><Link className="button button-coral" to="/consultation/">Request your free consultation</Link></div></div></section>
 
     <section className="cinematic-cta"><img src="/images/miami-hero.webp" alt="Miami skyline across Biscayne Bay at blue hour" loading="lazy" /><div className="cinematic-cta-shade" /><div className="container"><span className="eyebrow light">Your next growth chapter</span><h2>Bring us the ambition.<br />We’ll help build the momentum.</h2><p>Start with the opportunity, the challenge, or the messy middle.</p><Link className="button button-coral" to="/consultation/">Book a free consultation</Link></div></section>
     <Newsletter />
