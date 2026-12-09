@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
 
-const nav = [['Services', '/services/'], ['How we work', '/work/'], ['Industries', '/industries/'], ['About', '/about/'], ['Insights', '/blog/']];
+const nav = [['Services', '/services/'], ['How we work', '/work/'], ['Industries', '/industries/'], ['About', '/about/'], ['Insights', '/blog/'], ['Contact', '/contact/']];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -24,7 +24,6 @@ export default function Header() {
     {open && <nav className="mobile-nav" aria-label="Mobile navigation">
       {nav.map(([label, path]) => <NavLink key={path} onClick={() => setOpen(false)} to={path}>{label}</NavLink>)}
       <NavLink onClick={() => setOpen(false)} to="/pricing/">Pricing</NavLink>
-      <NavLink onClick={() => setOpen(false)} to="/contact/">Contact</NavLink>
       <a className="mobile-nav-phone" href="tel:+17865056525">Call +1 (786) 505-6525</a>
     </nav>}
   </header>;

@@ -4,7 +4,7 @@ export const SITE = {
   defaultDescription: 'GenerationsFix is a Miami digital marketing agency helping businesses grow through SEO, web design, paid media, branding, content, and marketing automation.',
   defaultImage: '/images/miami-hero.webp',
   defaultImageAlt: 'Miami skyline at blue hour, home of GenerationsFix digital agency',
-  phone: '+17865056525', email: 'ruhan.syed@generationsfix.com',
+  phone: '+17865056525', email: 'genfix427@gmail.com',
   address: { streetAddress: '821 SW 2nd St #10', addressLocality: 'Miami', addressRegion: 'FL', postalCode: '33130', addressCountry: 'US' }
 };
 
