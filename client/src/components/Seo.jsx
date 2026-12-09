@@ -1,17 +1,56 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
+import { SITE, absoluteImage, canonicalUrl, getMetadata, pageSchemas } from '../seo/config';
 
-export default function Seo({ title, description, path = '' }) {
-  const base = import.meta.env.VITE_SITE_URL || 'https://generationsfix.com';
-  const fullTitle = title ? `${title} | GenerationsFix` : 'GenerationsFix — Miami Digital Growth Agency';
+function setMeta(selector, attributes, content) {
+  if (!content) return;
+  let node = document.head.querySelector(selector);
+  if (!node) { node = document.createElement('meta'); Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value)); document.head.appendChild(node); }
+  node.setAttribute('content', content);
+}
+function setLink(rel, href) {
+  let node = document.head.querySelector(`link[rel="${rel}"]`);
+  if (!node) { node = document.createElement('link'); node.rel = rel; document.head.appendChild(node); }
+  node.href = href;
+}
+
+export default function Seo({ title, description, path = '/', image, imageAlt, type = 'website', noIndex = false, schemas, article }) {
+  const configured = getMetadata(path) || {};
+  const resolvedTitle = configured.title || title;
+  const fullTitle = path === '/' && !title ? SITE.defaultTitle : resolvedTitle?.includes(SITE.name) ? resolvedTitle : `${resolvedTitle || 'Digital Growth Agency'} | ${SITE.name}`;
+  const resolvedDescription = configured.description || description || SITE.defaultDescription;
+  const resolvedImage = absoluteImage(image || configured.image || SITE.defaultImage);
+  const resolvedImageAlt = imageAlt || SITE.defaultImageAlt;
+  const canonical = canonicalUrl(path);
+  const shouldNoIndex = noIndex || configured.noIndex;
+  const structuredData = useMemo(() => schemas || pageSchemas(path, resolvedTitle), [path, resolvedTitle, schemas]);
+  const structuredDataJson = JSON.stringify(structuredData.filter(Boolean));
+
   useEffect(() => {
     document.title = fullTitle;
-    const set = (selector, attr, value) => { let node = document.head.querySelector(selector); if (!node) { node = document.createElement(selector.startsWith('link') ? 'link' : 'meta'); document.head.appendChild(node); } Object.entries(attr).forEach(([k,v]) => node.setAttribute(k,v)); node.setAttribute('content', value); };
-    set('meta[name="description"]', { name:'description' }, description);
-    set('meta[property="og:title"]', { property:'og:title' }, fullTitle);
-    set('meta[property="og:description"]', { property:'og:description' }, description);
-    set('meta[property="og:url"]', { property:'og:url' }, `${base}${path}`);
-    set('meta[name="twitter:card"]', { name:'twitter:card' }, 'summary_large_image');
-    let canonical = document.head.querySelector('link[rel="canonical"]'); if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); } canonical.href = `${base}${path}`;
-  }, [base, description, fullTitle, path]);
+    setMeta('meta[name="description"]', { name: 'description' }, resolvedDescription);
+    setMeta('meta[name="author"]', { name: 'author' }, SITE.name);
+    setMeta('meta[name="robots"]', { name: 'robots' }, shouldNoIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+    setMeta('meta[name="googlebot"]', { name: 'googlebot' }, shouldNoIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+    setMeta('meta[property="og:site_name"]', { property: 'og:site_name' }, SITE.name);
+    setMeta('meta[property="og:locale"]', { property: 'og:locale' }, SITE.locale);
+    setMeta('meta[property="og:type"]', { property: 'og:type' }, type);
+    setMeta('meta[property="og:title"]', { property: 'og:title' }, fullTitle);
+    setMeta('meta[property="og:description"]', { property: 'og:description' }, resolvedDescription);
+    setMeta('meta[property="og:url"]', { property: 'og:url' }, canonical);
+    setMeta('meta[property="og:image"]', { property: 'og:image' }, resolvedImage);
+    setMeta('meta[property="og:image:alt"]', { property: 'og:image:alt' }, resolvedImageAlt);
+    setMeta('meta[name="twitter:card"]', { name: 'twitter:card' }, 'summary_large_image');
+    setMeta('meta[name="twitter:title"]', { name: 'twitter:title' }, fullTitle);
+    setMeta('meta[name="twitter:description"]', { name: 'twitter:description' }, resolvedDescription);
+    setMeta('meta[name="twitter:image"]', { name: 'twitter:image' }, resolvedImage);
+    setMeta('meta[name="twitter:image:alt"]', { name: 'twitter:image:alt' }, resolvedImageAlt);
+    setLink('canonical', canonical);
+    if (article?.datePublished) setMeta('meta[property="article:published_time"]', { property: 'article:published_time' }, article.datePublished);
+    if (article?.dateModified) setMeta('meta[property="article:modified_time"]', { property: 'article:modified_time' }, article.dateModified);
+    let jsonLd = document.head.querySelector('script[data-generationsfix-schema]');
+    if (!jsonLd) { jsonLd = document.createElement('script'); jsonLd.type = 'application/ld+json'; jsonLd.dataset.generationsfixSchema = 'true'; document.head.appendChild(jsonLd); }
+    jsonLd.textContent = structuredDataJson;
+    return () => document.head.querySelectorAll('meta[property^="article:"]').forEach((node) => node.remove());
+  }, [article, canonical, fullTitle, resolvedDescription, resolvedImage, resolvedImageAlt, shouldNoIndex, structuredDataJson, type]);
   return null;
 }

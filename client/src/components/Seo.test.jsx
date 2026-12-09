@@ -1,0 +1,26 @@
+import { cleanup, render, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import Seo from './Seo';
+
+afterEach(() => {
+  cleanup();
+  document.head.querySelectorAll('link[rel="canonical"], script[data-generationsfix-schema]').forEach((node) => node.remove());
+});
+
+describe('Seo', () => {
+  it('publishes unique canonical, social, crawl, and structured metadata', async () => {
+    render(<Seo path="/contact" />);
+    await waitFor(() => expect(document.title).toBe('Contact Our Miami Digital Marketing Agency | GenerationsFix'));
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('Contact GenerationsFix'));
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'index, follow, max-image-preview:large');
+    expect(new URL(document.head.querySelector('meta[property="og:url"]').getAttribute('content')).pathname).toBe('/contact/');
+    expect(document.head.querySelector('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+    expect(new URL(document.head.querySelector('link[rel="canonical"]').getAttribute('href')).pathname).toBe('/contact/');
+    expect(document.head.querySelector('script[data-generationsfix-schema]')?.textContent).toContain('BreadcrumbList');
+  });
+
+  it('marks legal pages as noindex while allowing link discovery', async () => {
+    render(<Seo path="/privacy" />);
+    await waitFor(() => expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow'));
+  });
+});

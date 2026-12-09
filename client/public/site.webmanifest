@@ -1,0 +1,10 @@
+{
+  "name": "GenerationsFix",
+  "short_name": "GenerationsFix",
+  "description": "Miami digital marketing agency for SEO, web design, paid media, branding, and growth systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071827",
+  "theme_color": "#071827",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root { --navy:#071827; --navy-2:#0b2436; --ocean:#0d6f86; --aqua:#2cc9c3; --coral:#ff765f; --cream:#f5f7f4; --white:#fff; --ink:#102432; --muted:#60717b; --line:#dce5e6; --shadow:0 24px 70px rgba(9,34,48,.12); font-family:'Manrope',sans-serif; color:var(--ink); background:var(--cream); font-synthesis:none; }
 * { box-sizing:border-box; }
@@ -50,7 +50,7 @@ img { max-width:100%; }
 
 /* Home */
 .hero { position:relative; min-height:820px; height:100vh; max-height:940px; display:flex; align-items:center; overflow:hidden; background:var(--navy); color:white; }
-.hero-image { position:absolute; inset:0; background:url('/images/miami-hero.png') center/cover no-repeat; animation:hero-zoom 18s ease-out both; }
+.hero-image { position:absolute; inset:0; background:url('/images/miami-hero.webp') center/cover no-repeat; animation:hero-zoom 18s ease-out both; }
 @keyframes hero-zoom { from { transform:scale(1.06); } to { transform:scale(1); } }
 .hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg,rgba(3,18,29,.98) 0%,rgba(3,20,32,.9) 35%,rgba(3,20,32,.45) 67%,rgba(3,20,32,.15)),linear-gradient(0deg,rgba(5,20,31,.55),transparent 45%); }
 .hero-grid { position:absolute; inset:0; opacity:.12; background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px); background-size:70px 70px; mask-image:linear-gradient(90deg,#000,transparent 65%); }
@@ -161,7 +161,7 @@ img { max-width:100%; }
 
 /* Interior page visual system */
 .page-hero { isolation:isolate; background:#061723; }
-.page-hero:before { content:""; position:absolute; z-index:-2; inset:0; background:url('/images/growth-system.png') center 46%/cover; opacity:.48; }
+.page-hero:before { content:""; position:absolute; z-index:-2; inset:0; background:url('/images/growth-system.webp') center 46%/cover; opacity:.48; }
 .page-hero:after { z-index:-1; width:auto; height:auto; border-radius:0; background:linear-gradient(90deg,rgba(3,17,27,.98),rgba(3,17,27,.78) 54%,rgba(3,17,27,.35)); filter:none; inset:0; }
 .services-intro-visual { padding:90px 0 0; }.services-collage { height:650px; display:grid; grid-template-columns:1.3fr .7fr; grid-template-rows:1fr 1fr; gap:12px; position:relative; }.services-collage>img { width:100%; height:100%; object-fit:cover; }.services-collage>img:first-child { grid-row:1/3; }.services-collage>div { background:var(--coral); display:flex; flex-direction:column; justify-content:flex-end; padding:38px; }.services-collage>div span { font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }.services-collage>div strong { font-size:2.2rem; line-height:1.05; letter-spacing:-.05em; margin-top:10px; }
 .image-service-index { padding-top:80px; }.image-service-row { display:grid; grid-template-columns:55px 150px 1fr 80px; align-items:center; gap:30px; padding:20px 0; border-bottom:1px solid var(--line); transition:.35s; }.image-service-row:hover { padding-inline:15px; background:#f1f6f4; }.image-service-number { color:var(--coral); font-size:.65rem; font-weight:800; }.image-service-thumb { height:95px; overflow:hidden; }.image-service-thumb img { width:100%; height:100%; object-fit:cover; transition:.5s; }.image-service-row:hover img { transform:scale(1.08); }.image-service-main small { color:var(--ocean); font-size:.62rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }.image-service-main h2 { font-size:1.45rem; letter-spacing:-.035em; margin:6px 0; }.image-service-main p { color:var(--muted); font-size:.78rem; margin:0; max-width:720px; }.image-service-open { display:flex; justify-content:flex-end; gap:12px; color:var(--ocean); }.image-service-open svg { width:19px; }
@@ -187,3 +187,15 @@ img { max-width:100%; }
 
 @media (max-width:1000px) { .contact-hero-note { display:none; }.contact-section-heading { grid-template-columns:1fr; }.contact-section-heading .eyebrow { grid-column:auto; margin-bottom:-25px; }.contact-card-address { grid-column:span 12; grid-row:span 1; }.contact-card-support,.contact-card-phone { grid-column:span 6; }.contact-form-premium-grid { grid-template-columns:1fr; }.contact-form-story { min-height:600px; }.contact-form-elevated { margin:-25px 30px 0; } }
 @media (max-width:700px) { .contact-hero-premium { margin-top:68px; min-height:760px; }.contact-hero-image>img { object-position:62% center; }.contact-hero-content h1 { font-size:3.25rem; }.contact-hero-actions { flex-direction:column; }.contact-hero-actions .button { width:100%; }.contact-section-heading { gap:28px; }.contact-section-heading .eyebrow { margin-bottom:0; }.contact-section-heading h2 { font-size:2.35rem; line-height:1.05; letter-spacing:-.055em; }.contact-bento { grid-template-columns:minmax(0,1fr); grid-auto-rows:390px; }.contact-card-address,.contact-card-support,.contact-card-phone,.contact-card-email { grid-column:auto; grid-row:auto; height:auto; }.contact-card-address .contact-photo-copy h3 { font-size:2rem; }.contact-email-strip { align-items:flex-start; flex-direction:column; padding:26px; }.contact-email-strip>div:last-child { align-items:flex-start; }.contact-form-premium { padding:75px 0; }.contact-form-story { min-height:520px; }.contact-form-story>div:last-child { inset:auto 25px 25px; }.contact-form-elevated { margin:-15px 0 0; padding:30px 22px; } }
+
+/* Search-friendly content discovery */
+.html-sitemap { display:grid; grid-template-columns:.7fr 1.3fr; gap:80px; align-items:start; }
+.html-sitemap h2 { margin:0 0 24px; font-size:1.8rem; letter-spacing:-.04em; }
+.html-sitemap ul { list-style:none; padding:0; margin:0; border-top:1px solid var(--line); }
+.html-sitemap li { border-bottom:1px solid var(--line); }
+.html-sitemap a { display:block; padding:15px 4px; color:var(--ink); font-weight:700; transition:.2s; }
+.html-sitemap a:hover { padding-left:12px; color:var(--ocean); }
+.post-card>img { width:calc(100% + 72px); height:210px; margin:-36px -36px 30px; object-fit:cover; }
+.article-image { max-width:1050px; margin-top:70px; }
+.article-image img { display:block; width:100%; max-height:620px; object-fit:cover; }
+@media (max-width:760px) { .html-sitemap { grid-template-columns:1fr; gap:50px; }.post-card>img { height:190px; } }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GenerationsFix">
+  <rect width="512" height="512" rx="112" fill="#071827"/>
+  <path d="M104 328 143 184c5-18 15-27 31-27h58l-46 171c-5 18-15 27-31 27H97l7-27Z" fill="#20c6c7"/>
+  <path d="m224 328 48-181c5-18 15-27 31-27h58l-56 208c-5 18-15 27-31 27h-58l8-27Z" fill="#1596a7"/>
+  <path d="m344 328 57-218c5-18 15-27 31-27h43l-65 245c-5 18-15 27-31 27h-43l8-27Z" fill="#ff6b5a"/>
+</svg>
