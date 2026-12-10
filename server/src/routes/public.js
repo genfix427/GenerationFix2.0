@@ -15,13 +15,14 @@ import { success } from '../utils/respond.js';
 import { sendEnquiryEmails,sendSubscriptionEmail } from '../services/emailService.js';
 import { notifyCeo } from '../services/notificationService.js';
 import { env } from '../config/env.js';
+import { retiredServiceSlugs } from '../config/serviceCatalog.js';
 
 const router=Router();
 const publicLimit=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:true,legacyHeaders:false,message:{success:false,message:'Too many requests. Please wait and try again.'}});
 const hash=value=>crypto.createHmac('sha256',env.JWT_ACCESS_SECRET).update(String(value)).digest('hex');
 
-router.get('/services',asyncHandler(async(_req,res)=>success(res,await Service.find({status:'published',deletedAt:null}).sort({order:1}).lean())));
-router.get('/services/:slug',asyncHandler(async(req,res)=>{const item=await Service.findOne({slug:req.params.slug,status:'published',deletedAt:null}).lean();if(!item)throw new ApiError(404,'Service not found.');success(res,item);}));
+router.get('/services',asyncHandler(async(_req,res)=>success(res,await Service.find({status:'published',deletedAt:null,slug:{$nin:retiredServiceSlugs}}).sort({order:1}).lean())));
+router.get('/services/:slug',asyncHandler(async(req,res)=>{if(retiredServiceSlugs.includes(req.params.slug))throw new ApiError(404,'Service not found.');const item=await Service.findOne({slug:req.params.slug,status:'published',deletedAt:null}).lean();if(!item)throw new ApiError(404,'Service not found.');success(res,item);}));
 
 router.post('/enquiries',publicLimit,validate(enquirySchema),asyncHandler(async(req,res)=>{
   const fingerprint=hash(`${req.body.email.toLowerCase()}|${req.body.service}`);

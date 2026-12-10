@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'GenerationsFix', legalName: 'GenerationsFix', origin: 'https://generationsfix.com', locale: 'en_US',
   defaultTitle: 'Miami Digital Marketing Agency & SEO Company | GenerationsFix',
-  defaultDescription: 'GenerationsFix is a Miami digital marketing agency helping businesses grow through SEO, web design, paid media, branding, content, and marketing automation.',
+  defaultDescription: 'GenerationsFix is a Miami digital marketing agency helping businesses grow through SEO, web design, paid media, social media, content, and email marketing.',
   defaultImage: '/images/miami-hero.webp',
   defaultImageAlt: 'Miami skyline at blue hour, home of GenerationsFix digital agency',
   phone: '+17865056525', email: 'genfix427@gmail.com',
@@ -10,13 +10,13 @@ export const SITE = {
 
 export const pageMetadata = {
   '/': { title: 'Miami Digital Marketing Agency & SEO Company', description: SITE.defaultDescription, image: '/images/miami-hero.webp' },
-  '/services': { title: 'Digital Marketing Services in Miami', description: 'Explore 16 connected digital marketing services from GenerationsFix, including SEO, web design, PPC, social media, branding, lead generation, and automation.', image: '/images/performance-marketing.webp' },
+  '/services': { title: 'Digital Marketing Services in Miami', description: 'Explore nine connected digital marketing services from GenerationsFix, including SEO, web design, PPC, social media, content, and email marketing.', image: '/images/performance-marketing.webp' },
   '/about': { title: 'About Our Miami Digital Marketing Agency', description: 'Meet GenerationsFix, an independent Miami digital agency connecting strategy, creative, media, technology, and measurement around business growth.', image: '/images/agency-team.webp' },
   '/industries': { title: 'Digital Marketing Solutions by Industry', description: 'Growth strategy and digital marketing for hospitality, real estate, professional services, health and wellness, home services, retail, and e-commerce.', image: '/images/miami-hospitality.webp' },
   '/work': { title: 'How Our Miami Digital Marketing Agency Works', description: 'See how GenerationsFix connects strategy, brand, digital experience, media, technology, and measurement for Miami businesses.', image: '/images/brand-studio.webp' },
   '/pricing': { title: 'Digital Marketing Engagements & Pricing', description: 'Compare GenerationsFix engagement models for focused strategy sprints, ongoing growth partnerships, and embedded cross-channel marketing support.', image: '/images/growth-system.webp' },
-  '/blog': { title: 'Digital Marketing & SEO Insights', description: 'Practical insights from GenerationsFix on SEO, brand strategy, paid media, digital experience, content, lead generation, and sustainable growth.', image: '/images/growth-system.webp' },
-  '/contact': { title: 'Contact Our Miami Digital Marketing Agency', description: 'Contact GenerationsFix in Miami for SEO, web design, paid media, branding, lead generation, and digital growth support. Call +1 (786) 505-6525.', image: '/images/miami-hospitality.webp' },
+  '/blog': { title: 'Digital Marketing & SEO Insights', description: 'Practical insights from GenerationsFix on SEO, paid media, digital experience, social media, content, email, and sustainable growth.', image: '/images/growth-system.webp' },
+  '/contact': { title: 'Contact Our Miami Digital Marketing Agency', description: 'Contact GenerationsFix in Miami for SEO, web design, paid media, social media, content, email, and digital growth support. Call +1 (786) 505-6525.', image: '/images/miami-hospitality.webp' },
   '/consultation': { title: 'Free Digital Marketing Consultation', description: 'Book a free digital marketing consultation with GenerationsFix. Share your goals and receive a clear recommendation for your next growth move.', image: '/images/agency-team.webp' },
   '/sitemap': { title: 'Website Sitemap', description: 'Browse the main pages, digital marketing services, resources, and contact information available on the GenerationsFix website.' },
   '/privacy': { title: 'Privacy Policy', description: 'Read the GenerationsFix privacy policy and learn how website and enquiry information is collected, used, retained, and protected.', noIndex: true },
@@ -26,7 +26,6 @@ export const pageMetadata = {
 
 export const serviceMetadata = {
   'search-engine-optimization': ['SEO Services in Miami', 'Grow qualified organic traffic with Miami SEO services covering search strategy, content, on-page optimization, authority, and performance reporting.'],
-  'local-seo': ['Local SEO Services in Miami', 'Reach nearby customers with Miami local SEO, Google Business Profile guidance, citation consistency, local content, and visibility reporting.'],
   'technical-seo': ['Technical SEO Services', 'Improve crawling, indexing, structured data, site architecture, and Core Web Vitals with a prioritized technical SEO program.'],
   'website-design-development': ['Website Design & Development in Miami', 'Launch a fast, accessible, conversion-focused website with strategy, UX design, responsive development, analytics, and technical SEO foundations.'],
   'google-ads-ppc': ['Google Ads & PPC Management in Miami', 'Capture high-intent demand with Google Ads strategy, keyword research, campaign management, creative testing, and conversion reporting.'],
@@ -34,13 +33,7 @@ export const serviceMetadata = {
   'social-media-management': ['Social Media Management Services', 'Stay consistent across social channels with editorial planning, publishing workflows, community guidance, and monthly performance insights.'],
   'facebook-instagram-advertising': ['Facebook & Instagram Advertising', 'Generate demand through creative-first Meta advertising with audience strategy, campaign management, testing, optimization, and funnel reporting.'],
   'content-marketing': ['Content Marketing Services', 'Turn business expertise into useful search and social content with a focused strategy, editorial roadmap, production briefs, and distribution plan.'],
-  'email-marketing': ['Email Marketing Services', 'Nurture prospects and customers with lifecycle strategy, campaign planning, responsive email templates, automation, and performance analysis.'],
-  'branding-creative-design': ['Branding & Creative Design in Miami', 'Build a distinctive, consistent brand through positioning, visual direction, creative systems, campaign design, and practical usage guidance.'],
-  'lead-generation': ['Lead Generation Services in Miami', 'Create a measurable lead generation system connecting offers, acquisition channels, conversion journeys, qualification, follow-up, and attribution.'],
-  'conversion-rate-optimization': ['Conversion Rate Optimization Services', 'Turn more website traffic into qualified enquiries through journey analysis, UX improvements, testing roadmaps, and conversion measurement.'],
-  'reputation-management': ['Online Reputation Management', 'Strengthen customer trust with reputation audits, review workflows, response guidance, feedback systems, and sentiment reporting.'],
-  'marketing-automation': ['Marketing Automation Services', 'Connect lead capture, customer data, routing, follow-up, and reporting through reliable, human-centered marketing automation.'],
-  'digital-strategy-consulting': ['Digital Strategy Consulting in Miami', 'Align positioning, channels, technology, operations, and measurement with a practical digital growth audit and 90-day roadmap.']
+  'email-marketing': ['Email Marketing Services', 'Nurture prospects and customers with lifecycle strategy, campaign planning, responsive email templates, automation, and performance analysis.']
 };
 
 export const staticPrerenderPaths = Object.keys(pageMetadata);

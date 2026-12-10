@@ -15,7 +15,7 @@ const disciplines = [
   ['01', 'Strategy', 'Find the sharpest opportunity and give every channel a shared direction.'],
   ['02', 'Creative', 'Turn the strategy into a brand people notice, remember, and choose.'],
   ['03', 'Performance', 'Meet active demand and build intelligent paths to conversion.'],
-  ['04', 'Technology', 'Connect the experience, data, and automation behind sustainable growth.']
+  ['04', 'Technology', 'Connect the experience, data, and measurement behind sustainable growth.']
 ];
 
 const miamiAreas = ['Brickell', 'Downtown Miami', 'Coral Gables', 'Doral', 'Wynwood', 'Miami Beach', 'Kendall', 'Aventura'];
@@ -56,13 +56,13 @@ export default function Home() {
 
     <section className="section miami-market-section"><div className="container miami-market-grid">
       <Reveal className="miami-market-image"><img src="/images/miami-hospitality.webp" alt="Miami business district and hospitality market" loading="lazy" /><span><MapPin /> Miami, Florida</span></Reveal>
-      <Reveal className="miami-market-copy" delay={.08}><span className="eyebrow">Built for the Miami market</span><h2>Local context should shape the growth plan.</h2><p className="lead">Miami is a relationship-driven, mobile-first market where local visibility and brand trust often determine who gets the call.</p><p>We connect local SEO, paid demand, reputation, content, web experience, and follow-up so prospective customers receive one clear reason to choose your business.</p><div className="miami-market-points"><span><SearchCheck /> Win high-intent local discovery</span><span><Building2 /> Build credibility before the first conversation</span><span><Route /> Connect the click to accountable follow-up</span></div><div className="miami-area-list" aria-label="Miami service areas">{miamiAreas.map((area) => <span key={area}>{area}</span>)}</div><Link className="button button-outline" to="/contact/">Talk with our Miami team</Link></Reveal>
+      <Reveal className="miami-market-copy" delay={.08}><span className="eyebrow">Built for the Miami market</span><h2>Local context should shape the growth plan.</h2><p className="lead">Miami is a relationship-driven, mobile-first market where local visibility and brand trust often determine who gets the call.</p><p>We connect organic search, paid demand, content, social media, web experience, and follow-up so prospective customers receive one clear reason to choose your business.</p><div className="miami-market-points"><span><SearchCheck /> Win high-intent search discovery</span><span><Building2 /> Build credibility before the first conversation</span><span><Route /> Connect the click to accountable follow-up</span></div><div className="miami-area-list" aria-label="Miami service areas">{miamiAreas.map((area) => <span key={area}>{area}</span>)}</div><Link className="button button-outline" to="/contact/">Talk with our Miami team</Link></Reveal>
     </div></section>
 
     <section className="section capability-showcase"><div className="container">
       <div className="section-heading editorial-heading"><div><span className="eyebrow">Capabilities</span><h2>Specialists in the moments<br />that move a business.</h2></div><p>Focused expertise, assembled around the opportunity—not a predetermined menu of tactics.</p></div>
       <div className="visual-service-grid">{services.slice(0, 6).map((service, i) => { const Icon = service.icon; return <Reveal key={service.slug} className={`visual-service-item item-${i + 1}`} delay={(i % 3) * .06}><Link to={`/services/${service.slug}/`}><img src={serviceImages[i]} alt="" loading="lazy" /><div className="visual-service-shade" /><div className="visual-service-top"><span>{String(i + 1).padStart(2, '0')}</span><Icon /></div><div className="visual-service-copy"><small>{service.category}</small><h3>{service.title}</h3><p>{service.short}</p><span className="open-service"><Plus /> Explore</span></div></Link></Reveal>; })}</div>
-      <div className="center-action"><Link className="button button-outline" to="/services/">View all sixteen services</Link></div>
+      <div className="center-action"><Link className="button button-outline" to="/services/">View all services</Link></div>
     </div></section>
 
     <section className="system-feature"><img src="/images/growth-system.webp" alt="Abstract connected growth system in glass and turquoise light" loading="lazy" /><div className="system-shade" /><div className="container system-content"><Reveal><span className="eyebrow light">The connected growth system</span><h2>Four disciplines.<br />One direction.</h2><p>Every part of the customer experience should reinforce the next. We connect brand, demand, experience, and infrastructure so momentum compounds.</p></Reveal><div className="discipline-grid">{disciplines.map(([number, title, text]) => <Reveal key={title}><article><span>{number}</span><h3>{title}</h3><p>{text}</p></article></Reveal>)}</div></div></section>

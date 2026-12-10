@@ -3,7 +3,7 @@ import Service from '../src/models/Service.js';
 import User from '../src/models/User.js';
 
 const services=[
-  ['Search Engine Optimization','search-engine-optimization','Organic Growth'],['Local SEO','local-seo','Organic Growth'],['Technical SEO','technical-seo','Organic Growth'],['Website Design & Development','website-design-development','Digital Experience'],['Google Ads & PPC','google-ads-ppc','Paid Growth'],['Social Media Marketing','social-media-marketing','Social'],['Social Media Management','social-media-management','Social'],['Facebook & Instagram Ads','facebook-instagram-advertising','Paid Growth'],['Content Marketing','content-marketing','Content'],['Email Marketing','email-marketing','Lifecycle'],['Branding & Creative Design','branding-creative-design','Creative'],['Lead Generation','lead-generation','Growth Systems'],['Conversion Rate Optimization','conversion-rate-optimization','Digital Experience'],['Reputation Management','reputation-management','Brand Trust'],['Marketing Automation','marketing-automation','Growth Systems'],['Digital Strategy Consulting','digital-strategy-consulting','Strategy']
+  ['Search Engine Optimization','search-engine-optimization','Organic Growth'],['Technical SEO','technical-seo','Organic Growth'],['Website Design & Development','website-design-development','Digital Experience'],['Google Ads & PPC','google-ads-ppc','Paid Growth'],['Social Media Marketing','social-media-marketing','Social'],['Social Media Management','social-media-management','Social'],['Facebook & Instagram Ads','facebook-instagram-advertising','Paid Growth'],['Content Marketing','content-marketing','Content'],['Email Marketing','email-marketing','Lifecycle']
 ];
 
 async function seed(){
