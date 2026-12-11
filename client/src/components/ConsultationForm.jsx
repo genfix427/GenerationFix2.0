@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, LoaderCircle, ShieldCheck } from 'lucide-react';
 import { api } from '../lib';
+import { trackLead } from '../lib/analytics';
 import { services } from '../data/content';
 
 const schema = z.object({
@@ -23,7 +24,7 @@ export default function ConsultationForm({ selectedService = '' }) {
   const [result, setResult] = useState(null);
   const { register, handleSubmit, reset, setValue, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(schema), defaultValues: { service: selectedService, preferredContact: 'email', websiteUrl: '', company: '' } });
   useEffect(() => { if (selectedService) setValue('service', selectedService); }, [selectedService, setValue]);
-  async function submit(values) { setResult(null); try { const { data } = await api.post('/enquiries', values); setResult({ ok: true, message: data.message, ref: data.data?.referenceId }); reset({ service: selectedService, preferredContact: 'email', websiteUrl: '', company: '' }); } catch (err) { setResult({ ok: false, message: err.response?.data?.message || 'Your request could not be sent. Please try again or call +1 (786) 505-6525.' }); } }
+  async function submit(values) { setResult(null); try { const { data } = await api.post('/enquiries', values); trackLead('consultation_form'); setResult({ ok: true, message: data.message, ref: data.data?.referenceId }); reset({ service: selectedService, preferredContact: 'email', websiteUrl: '', company: '' }); } catch (err) { setResult({ ok: false, message: err.response?.data?.message || 'Your request could not be sent. Please try again or call +1 (786) 505-6525.' }); } }
   if (result?.ok) return <div className="success-panel"><CheckCircle2 /><span className="eyebrow">Request received</span><h2>Thank you. We’ll take it from here.</h2><p>{result.message}</p>{result.ref && <p className="reference">Reference: <strong>{result.ref}</strong></p>}<button className="text-button" onClick={() => setResult(null)}>Send another request</button></div>;
   const fieldError = name => errors[name] && <span className="field-error">{errors[name].message}</span>;
   return <form className="consultation-form" onSubmit={handleSubmit(submit)} noValidate>

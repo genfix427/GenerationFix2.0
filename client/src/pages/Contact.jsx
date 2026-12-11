@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { CalendarCheck, Clock3, Mail, MapPin, Phone, Plus } from 'lucide-react';
 import Seo from '../components/Seo';
 import { api } from '../lib';
+import { trackLead } from '../lib/analytics';
 
 const contactCards = [
   { className:'contact-card-address', image:'/images/miami-hero.webp', icon:MapPin, label:'Our Miami studio', title:'821 SW 2nd St #10', note:'Miami, FL 33130', href:'https://www.google.com/maps/search/?api=1&query=821+SW+2nd+St+%2310+Miami+FL+33130', action:'Open in Maps', external:true },
@@ -15,7 +16,7 @@ const contactCards = [
 export default function Contact() {
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm();
   const [message, setMessage] = useState('');
-  async function submit(values) { setMessage(''); try { const { data } = await api.post('/contact', values); setMessage(data.message); reset(); } catch (e) { setMessage(e.response?.data?.message || 'Unable to send your message. Please call +1 (786) 505-6525.'); } }
+  async function submit(values) { setMessage(''); try { const { data } = await api.post('/contact', values); trackLead('contact_form'); setMessage(data.message); reset(); } catch (e) { setMessage(e.response?.data?.message || 'Unable to send your message. Please call +1 (786) 505-6525.'); } }
   return <>
     <Seo path="/contact" />
     <section className="contact-hero-premium">
