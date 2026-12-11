@@ -12,7 +12,6 @@ export function trackLead(formName) {
 
   window.gtag('event', 'generate_lead', {
     form_name: formName,
-    method: 'website',
-    debug_mode: true
+    method: 'website'
   });
 }
