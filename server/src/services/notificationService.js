@@ -1,5 +1,6 @@
 import Notification from '../models/Notification.js';
 import User from '../models/User.js';
+import { notificationSection } from '../utils/notificationSection.js';
 
 const streams = new Map();
 const serialize = value => JSON.stringify(value);
@@ -28,7 +29,7 @@ export async function notifyUsers({recipients,exclude=[],actor,type='system',sev
   if(!ids.length)return[];
   const documents=await Notification.insertMany(ids.map(recipient=>({recipient,actor,type,severity,title,message,link,entityType,entityId})));
   if(actor)await Notification.populate(documents,{path:'actor',select:'name jobTitle avatarColor'});
-  for(const notification of documents){const plain=notification.toObject();publishNotificationEvent(notification.recipient,'notification',plain);}
+  for(const notification of documents){const plain=notification.toObject();plain.section=notificationSection(plain);publishNotificationEvent(notification.recipient,'notification',plain);}
   return documents;
 }
 
