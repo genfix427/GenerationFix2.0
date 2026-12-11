@@ -23,7 +23,14 @@ import { ApiError } from './utils/ApiError.js';
 
 const app=express();
 const normalizeOrigin=value=>{try{return new URL(value).origin;}catch{return value.replace(/\/$/,'');}};
-const configuredOrigins=new Set(env.CLIENT_URL.split(',').map(value=>normalizeOrigin(value.trim())).filter(Boolean));
+const productionOrigins=[
+  'https://www.generationsfix.com',
+  'https://admin.generationsfix.com'
+];
+const configuredOrigins=new Set([
+  ...productionOrigins,
+  ...env.CLIENT_URL.split(',')
+].map(value=>normalizeOrigin(value.trim())).filter(Boolean));
 const requestOrigin=req=>`${req.protocol}://${req.get('host')}`;
 const originAllowed=(origin,req)=>!origin||configuredOrigins.has(normalizeOrigin(origin))||normalizeOrigin(origin)===requestOrigin(req);
 
