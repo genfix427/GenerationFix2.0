@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-Sitemap: https://generationsfix.com/sitemap.xml
+Sitemap: https://www.generationsfix.com/sitemap.xml

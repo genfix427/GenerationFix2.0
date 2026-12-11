@@ -1,5 +1,5 @@
 export const SITE = {
-  name: 'GenerationsFix', legalName: 'GenerationsFix', origin: 'https://generationsfix.com', locale: 'en_US',
+  name: 'GenerationsFix', legalName: 'GenerationsFix', origin: 'https://www.generationsfix.com', locale: 'en_US',
   defaultTitle: 'Miami Digital Marketing Agency & SEO Company | GenerationsFix',
   defaultDescription: 'GenerationsFix is a Miami digital marketing agency helping businesses grow through SEO, web design, paid media, social media, content, and email marketing.',
   defaultImage: '/images/miami-hero.webp',
