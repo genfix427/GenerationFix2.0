@@ -17,6 +17,7 @@ describe('Seo', () => {
     expect(document.head.querySelector('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
     expect(new URL(document.head.querySelector('link[rel="canonical"]').getAttribute('href')).pathname).toBe('/contact/');
     expect(document.head.querySelector('script[data-generationsfix-schema]')?.textContent).toContain('BreadcrumbList');
+    expect(document.head.querySelector('script[data-generationsfix-schema]')?.textContent).toContain('ContactPage');
   });
 
   it('marks legal pages as noindex while allowing link discovery', async () => {
@@ -29,5 +30,13 @@ describe('Seo', () => {
     await waitFor(() => expect(document.title).toBe('SEO Company Miami | GenerationsFix'));
     expect(document.head.querySelector('meta[name="keywords"]')).toHaveAttribute('content', expect.stringContaining('local SEO services Miami'));
     expect(document.head.querySelector('script[data-generationsfix-schema]')?.textContent).toContain('Service');
+  });
+
+  it('publishes AboutPage schema on the about page', async () => {
+    render(<Seo path="/about" />);
+    await waitFor(() => expect(document.title).toBe('About Our Miami Digital Marketing Agency | GenerationsFix'));
+    const schema = document.head.querySelector('script[data-generationsfix-schema]')?.textContent;
+    expect(schema).toContain('BreadcrumbList');
+    expect(schema).toContain('AboutPage');
   });
 });

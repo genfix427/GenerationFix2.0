@@ -56,5 +56,13 @@ export function breadcrumbSchema(pathname, title) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
 }
 export function marketingServiceSchema(pathname, metadata) { return { '@context': 'https://schema.org', '@type': 'Service', name: metadata.title, description: metadata.description, url: canonicalUrl(pathname), serviceType: metadata.title, provider: { '@id': absoluteUrl('/#organization') }, areaServed: [{ '@type': 'City', name: 'Miami' }, { '@type': 'AdministrativeArea', name: 'Miami-Dade County' }, { '@type': 'State', name: 'Florida' }] }; }
-export function pageSchemas(pathname, title) { if (pathname === '/') return [organizationSchema(), websiteSchema()]; const breadcrumb = breadcrumbSchema(pathname, title); const service = pathname.startsWith('/services/') ? getServiceMetadata(pathname.split('/')[2]) : null; return [breadcrumb, service && marketingServiceSchema(pathname, service)].filter(Boolean); }
+export function webPageSchema(pathname, metadata, type = 'WebPage') { return { '@context': 'https://schema.org', '@type': type, '@id': `${canonicalUrl(pathname)}#webpage`, url: canonicalUrl(pathname), name: metadata.title, description: metadata.description, isPartOf: { '@id': absoluteUrl('/#website') }, about: { '@id': absoluteUrl('/#organization') }, inLanguage: 'en-US' }; }
+export function pageSchemas(pathname, title) {
+  if (pathname === '/') return [organizationSchema(), websiteSchema()];
+  const metadata = getMetadata(pathname);
+  const breadcrumb = breadcrumbSchema(pathname, title);
+  const service = pathname.startsWith('/services/') ? getServiceMetadata(pathname.split('/')[2]) : null;
+  const pageType = pathname === '/about' ? 'AboutPage' : pathname === '/contact' ? 'ContactPage' : null;
+  return [breadcrumb, service && marketingServiceSchema(pathname, service), pageType && metadata && webPageSchema(pathname, metadata, pageType)].filter(Boolean);
+}
 export function articleSchema({ title, description, path, image, datePublished, dateModified }) { return { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, mainEntityOfPage: canonicalUrl(path), image: [absoluteImage(image)], datePublished, dateModified: dateModified || datePublished, author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/') }, publisher: { '@id': absoluteUrl('/#organization') } }; }
