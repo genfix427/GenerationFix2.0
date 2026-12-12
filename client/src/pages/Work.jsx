@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { BarChart3, Compass, PanelsTopLeft, Workflow } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import SiteImage from '../components/SiteImage';
 
 const pillars = [
   { icon: Compass, title: 'Start with the commercial question', text: 'We clarify the customer, the buying journey, the competitive pressure, and the decision the work needs to influence.' },
@@ -19,7 +20,7 @@ const operatingRhythm = [
 export default function Work() {
   return <>
     <PageHero eyebrow="How we work" title="Strategy that stays close to execution." description="GenerationsFix brings the business question, customer experience, creative work, media, and measurement into one accountable operating rhythm." path="/work" />
-    <section className="work-gallery" aria-label="GenerationsFix capabilities in practice"><figure className="work-gallery-large"><img src="/images/brand-studio.webp" alt="Miami-inspired digital brand system" /><figcaption><span>Brand expression</span><strong>Distinctive enough to be remembered. Clear enough to be understood.</strong></figcaption></figure><figure><img src="/images/performance-marketing.webp" alt="Performance campaign planning" /><figcaption><span>Demand systems</span><strong>Creative and media working toward the same conversion.</strong></figcaption></figure><figure><img src="/images/growth-system.webp" alt="Connected marketing technology" /><figcaption><span>Growth technology</span><strong>Customer signals connected to practical follow-up.</strong></figcaption></figure></section>
+    <section className="work-gallery" aria-label="GenerationsFix capabilities in practice"><figure className="work-gallery-large"><SiteImage src="/images/brand-studio.webp" /><figcaption><span>Brand expression</span><strong>Distinctive enough to be remembered. Clear enough to be understood.</strong></figcaption></figure><figure><SiteImage src="/images/performance-marketing.webp" /><figcaption><span>Demand systems</span><strong>Creative and media working toward the same conversion.</strong></figcaption></figure><figure><SiteImage src="/images/growth-system.webp" /><figcaption><span>Growth technology</span><strong>Customer signals connected to practical follow-up.</strong></figcaption></figure></section>
 
     <section className="section approach-section"><div className="container"><div className="section-heading editorial-heading"><div><span className="eyebrow">Our working principles</span><h2>Less fragmentation.<br />More forward motion.</h2></div><p>Strong work is not a stack of disconnected deliverables. It is a system of decisions that makes the business easier to discover, trust, and choose.</p></div><div className="approach-pillar-grid">{pillars.map(({ icon: Icon, title, text }) => <Reveal key={title}><article><span><Icon /></span><h3>{title}</h3><p>{text}</p></article></Reveal>)}</div></div></section>
 
