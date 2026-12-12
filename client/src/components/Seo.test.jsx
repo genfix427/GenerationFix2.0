@@ -4,7 +4,7 @@ import Seo from './Seo';
 
 afterEach(() => {
   cleanup();
-  document.head.querySelectorAll('link[rel="canonical"], script[data-generationsfix-schema]').forEach((node) => node.remove());
+  document.head.querySelectorAll('link[rel="canonical"], meta[name="keywords"], script[data-generationsfix-schema]').forEach((node) => node.remove());
 });
 
 describe('Seo', () => {
@@ -22,5 +22,12 @@ describe('Seo', () => {
   it('marks legal pages as noindex while allowing link discovery', async () => {
     render(<Seo path="/privacy" />);
     await waitFor(() => expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow'));
+  });
+
+  it('publishes the researched keyword map on targeted landing pages', async () => {
+    render(<Seo path="/services/seo" />);
+    await waitFor(() => expect(document.title).toBe('SEO Company Miami | GenerationsFix'));
+    expect(document.head.querySelector('meta[name="keywords"]')).toHaveAttribute('content', expect.stringContaining('local SEO services Miami'));
+    expect(document.head.querySelector('script[data-generationsfix-schema]')?.textContent).toContain('Service');
   });
 });

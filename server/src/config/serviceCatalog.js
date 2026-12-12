@@ -1,7 +1,9 @@
 export const retiredServiceSlugs = [
   'local-seo',
   'branding-creative-design',
-  'lead-generation',
+  'search-engine-optimization',
+  'website-design-development',
+  'google-ads-ppc',
   'conversion-rate-optimization',
   'reputation-management',
   'marketing-automation',

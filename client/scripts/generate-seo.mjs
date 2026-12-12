@@ -72,6 +72,7 @@ function headFor(path, metadata) {
     path === '/' ? '<link rel="preload" href="/images/miami-hero.webp" as="image" fetchpriority="high">' : '',
     `<title>${escapeHtml(pageTitle)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}">`,
+    metadata.keywords?.length ? `<meta name="keywords" content="${escapeHtml(metadata.keywords.join(', '))}">` : '',
     `<meta name="robots" content="${robots}">`,
     `<meta name="googlebot" content="${robots}">`,
     `<meta name="author" content="${SITE.name}">`,
@@ -99,7 +100,7 @@ function headFor(path, metadata) {
 function replaceSeoHead(html, head) {
   return html
     .replace(/\s*<title>[\s\S]*?<\/title>/i, '')
-    .replace(/\s*<meta\s+(?:name|property)="(?:description|robots|googlebot|author|og:[^"]+|twitter:[^"]+|article:[^"]+)"[^>]*>/gi, '')
+    .replace(/\s*<meta\s+(?:name|property)="(?:description|keywords|robots|googlebot|author|og:[^"]+|twitter:[^"]+|article:[^"]+)"[^>]*>/gi, '')
     .replace(/\s*<link\s+rel="canonical"[^>]*>/gi, '')
     .replace(/\s*<script[^>]*data-generationsfix-schema[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace('</head>', () => `    ${head}\n  </head>`);

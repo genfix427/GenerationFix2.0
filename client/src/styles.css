@@ -245,6 +245,10 @@ body { overflow-x:clip; }
 .service-miami-lens svg { width:19px; }
 .service-miami-lens p { margin:0; max-width:720px; font-size:.83rem; line-height:1.65; }
 .service-miami-lens a { font-size:.76rem; font-weight:800; text-decoration:underline; text-underline-offset:4px; white-space:nowrap; }
+.service-seo-copy { background:#f2f6f4; }
+.service-seo-copy .container { max-width:980px; }
+.service-seo-copy h2 { max-width:850px; margin:14px 0 24px; font-size:clamp(2.5rem,4.5vw,4.7rem); line-height:1.02; letter-spacing:-.06em; }
+.service-seo-copy p { max-width:830px; color:var(--muted); font-size:1rem; line-height:1.85; }
 
 .approach-section { background:#f5f8f6; }
 .approach-pillar-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }

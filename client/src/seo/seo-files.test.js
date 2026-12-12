@@ -8,7 +8,9 @@ const robots = readFileSync(resolve(process.cwd(), 'public/robots.txt'), 'utf8')
 const retiredServiceSlugs = [
   'local-seo',
   'branding-creative-design',
-  'lead-generation',
+  'search-engine-optimization',
+  'website-design-development',
+  'google-ads-ppc',
   'conversion-rate-optimization',
   'reputation-management',
   'marketing-automation',
@@ -28,6 +30,22 @@ describe('public SEO discovery files', () => {
   it('does not advertise retired service URLs', () => {
     retiredServiceSlugs.forEach((slug) => {
       expect(sitemap).not.toContain(`/services/${slug}/`);
+    });
+  });
+
+  it('publishes the researched Miami service URLs and primary titles', () => {
+    const expected = {
+      seo: 'SEO Company Miami',
+      'website-development': 'Website Development Miami',
+      ppc: 'PPC Agency Miami',
+      'social-media-marketing': 'Social Media Marketing Miami',
+      'email-marketing': 'Email Marketing Agency Miami',
+      'lead-generation': 'Lead Generation Agency Miami',
+      branding: 'Branding Agency Miami'
+    };
+    Object.entries(expected).forEach(([slug, title]) => {
+      expect(sitemap).toContain(`/services/${slug}/`);
+      expect(serviceMetadata[slug].title).toBe(title);
     });
   });
 });

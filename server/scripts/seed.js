@@ -3,7 +3,7 @@ import Service from '../src/models/Service.js';
 import User from '../src/models/User.js';
 
 const services=[
-  ['Search Engine Optimization','search-engine-optimization','Organic Growth'],['Technical SEO','technical-seo','Organic Growth'],['Website Design & Development','website-design-development','Digital Experience'],['Google Ads & PPC','google-ads-ppc','Paid Growth'],['Social Media Marketing','social-media-marketing','Social'],['Social Media Management','social-media-management','Social'],['Facebook & Instagram Ads','facebook-instagram-advertising','Paid Growth'],['Content Marketing','content-marketing','Content'],['Email Marketing','email-marketing','Lifecycle']
+  ['SEO Services','seo','Organic Growth'],['Website Development','website-development','Digital Experience'],['PPC & Google Ads','ppc','Paid Growth'],['Social Media Marketing','social-media-marketing','Social'],['Email Marketing','email-marketing','Lifecycle'],['Lead Generation','lead-generation','Demand Generation'],['Branding','branding','Brand Strategy'],['Technical SEO','technical-seo','Organic Growth'],['Social Media Management','social-media-management','Social'],['Facebook & Instagram Ads','facebook-instagram-advertising','Paid Growth'],['Content Marketing','content-marketing','Content']
 ];
 
 async function seed(){
@@ -23,7 +23,7 @@ async function seed(){
 
   for(let index=0;index<services.length;index+=1){
     const [title,slug,category]=services[index];
-    await Service.findOneAndUpdate({slug},{$setOnInsert:{title,slug,category,shortDescription:`A focused ${title} engagement designed around customer intent, commercial clarity, and measurable learning.`,status:'published',order:index}},{upsert:true,setDefaultsOnInsert:true});
+    await Service.findOneAndUpdate({slug},{$set:{title,slug,category,status:'published',order:index},$setOnInsert:{shortDescription:`A focused ${title} engagement designed around customer intent, commercial clarity, and measurable learning.`}},{upsert:true,setDefaultsOnInsert:true});
   }
   console.log(`Verified ${services.length} service records.`);
   await disconnectDatabase();

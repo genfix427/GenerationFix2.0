@@ -35,8 +35,8 @@ export default function Home() {
       <div className="container hero-content">
         <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>
           <span className="hero-kicker"><i /> Miami digital marketing agency</span>
-          <h1>Turn local attention<br />into <em>real growth.</em></h1>
-          <p>GenerationsFix helps Miami businesses become easier to find, easier to trust, and easier to choose through connected strategy, creative, media, and technology.</p>
+          <h1>Miami Digital<br />Marketing <em>Agency</em></h1>
+          <p>GenerationsFix is a full service digital marketing agency in Miami, providing connected digital marketing services across SEO, websites, paid media, social, email, branding, and lead generation.</p>
           <div className="hero-actions"><Link className="button button-coral" to="/consultation/">Request a free strategy call</Link><Link className="button button-ghost" to="/services/">Explore Miami growth services</Link></div>
           <div className="hero-proof"><span><Check /> Miami-based partnership</span><span><Check /> Senior-led, connected execution</span></div>
         </motion.div>
@@ -56,7 +56,7 @@ export default function Home() {
 
     <section className="section miami-market-section"><div className="container miami-market-grid">
       <Reveal className="miami-market-image"><img src="/images/miami-hospitality.webp" alt="Miami business district and hospitality market" loading="lazy" /><span><MapPin /> Miami, Florida</span></Reveal>
-      <Reveal className="miami-market-copy" delay={.08}><span className="eyebrow">Built for the Miami market</span><h2>Local context should shape the growth plan.</h2><p className="lead">Miami is a relationship-driven, mobile-first market where local visibility and brand trust often determine who gets the call.</p><p>We connect organic search, paid demand, content, social media, web experience, and follow-up so prospective customers receive one clear reason to choose your business.</p><div className="miami-market-points"><span><SearchCheck /> Win high-intent search discovery</span><span><Building2 /> Build credibility before the first conversation</span><span><Route /> Connect the click to accountable follow-up</span></div><div className="miami-area-list" aria-label="Miami service areas">{miamiAreas.map((area) => <span key={area}>{area}</span>)}</div><Link className="button button-outline" to="/contact/">Talk with our Miami team</Link></Reveal>
+      <Reveal className="miami-market-copy" delay={.08}><span className="eyebrow">Built for the Miami market</span><h2>Digital marketing agency services shaped by local context.</h2><p className="lead">Miami is a relationship-driven, mobile-first market where local visibility and brand trust often determine who gets the call.</p><p>Businesses comparing digital marketing agency services need more than disconnected tactics. Choosing the best digital marketing agency in Miami starts with finding a partner that connects organic search, paid demand, content, social media, web experience, and accountable follow-up.</p><div className="miami-market-points"><span><SearchCheck /> Win high-intent search discovery</span><span><Building2 /> Build credibility before the first conversation</span><span><Route /> Connect the click to accountable follow-up</span></div><div className="miami-area-list" aria-label="Miami service areas">{miamiAreas.map((area) => <span key={area}>{area}</span>)}</div><Link className="button button-outline" to="/contact/">Talk with our Miami team</Link></Reveal>
     </div></section>
 
     <section className="section capability-showcase"><div className="container">

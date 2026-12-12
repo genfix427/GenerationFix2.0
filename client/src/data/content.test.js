@@ -4,7 +4,9 @@ import { services } from './content';
 const retiredSlugs = [
   'local-seo',
   'branding-creative-design',
-  'lead-generation',
+  'search-engine-optimization',
+  'website-design-development',
+  'google-ads-ppc',
   'conversion-rate-optimization',
   'reputation-management',
   'marketing-automation',
@@ -12,8 +14,9 @@ const retiredSlugs = [
 ];
 
 describe('public service catalog', () => {
-  it('contains only the nine active services', () => {
-    expect(services).toHaveLength(9);
+  it('contains the eleven active services and researched Miami landing pages', () => {
+    expect(services).toHaveLength(11);
     expect(services.map((service) => service.slug)).not.toEqual(expect.arrayContaining(retiredSlugs));
+    expect(services.map((service) => service.slug)).toEqual(expect.arrayContaining(['seo', 'website-development', 'ppc', 'social-media-marketing', 'email-marketing', 'lead-generation', 'branding']));
   });
 });

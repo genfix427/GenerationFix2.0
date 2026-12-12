@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'GenerationsFix', legalName: 'GenerationsFix', origin: 'https://www.generationsfix.com', locale: 'en_US',
-  defaultTitle: 'Miami Digital Marketing Agency & SEO Company | GenerationsFix',
+  defaultTitle: 'Miami Digital Marketing Agency | GenerationsFix',
   defaultDescription: 'GenerationsFix is a Miami digital marketing agency helping businesses grow through SEO, web design, paid media, social media, content, and email marketing.',
   defaultImage: '/images/miami-hero.webp',
   defaultImageAlt: 'Miami skyline at blue hour, home of GenerationsFix digital agency',
@@ -9,8 +9,8 @@ export const SITE = {
 };
 
 export const pageMetadata = {
-  '/': { title: 'Miami Digital Marketing Agency & SEO Company', description: SITE.defaultDescription, image: '/images/miami-hero.webp' },
-  '/services': { title: 'Digital Marketing Services in Miami', description: 'Explore nine connected digital marketing services from GenerationsFix, including SEO, web design, PPC, social media, content, and email marketing.', image: '/images/performance-marketing.webp' },
+  '/': { title: 'Miami Digital Marketing Agency', description: SITE.defaultDescription, image: '/images/miami-hero.webp', keywords: ['Miami digital marketing agency', 'digital marketing agency in Miami', 'digital marketing agency Miami', 'best digital marketing agency in Miami', 'full service digital marketing agency', 'digital marketing agency services', 'digital marketing services'] },
+  '/services': { title: 'Digital Marketing Services in Miami', description: 'Explore eleven connected digital marketing services from GenerationsFix, including SEO, web development, PPC, social media, email, lead generation, and branding.', image: '/images/performance-marketing.webp' },
   '/about': { title: 'About Our Miami Digital Marketing Agency', description: 'Meet GenerationsFix, an independent Miami digital agency connecting strategy, creative, media, technology, and measurement around business growth.', image: '/images/agency-team.webp' },
   '/industries': { title: 'Digital Marketing Solutions by Industry', description: 'Growth strategy and digital marketing for hospitality, real estate, professional services, health and wellness, home services, retail, and e-commerce.', image: '/images/miami-hospitality.webp' },
   '/work': { title: 'How Our Miami Digital Marketing Agency Works', description: 'See how GenerationsFix connects strategy, brand, digital experience, media, technology, and measurement for Miami businesses.', image: '/images/brand-studio.webp' },
@@ -25,20 +25,22 @@ export const pageMetadata = {
 };
 
 export const serviceMetadata = {
-  'search-engine-optimization': ['SEO Services in Miami', 'Grow qualified organic traffic with Miami SEO services covering search strategy, content, on-page optimization, authority, and performance reporting.'],
-  'technical-seo': ['Technical SEO Services', 'Improve crawling, indexing, structured data, site architecture, and Core Web Vitals with a prioritized technical SEO program.'],
-  'website-design-development': ['Website Design & Development in Miami', 'Launch a fast, accessible, conversion-focused website with strategy, UX design, responsive development, analytics, and technical SEO foundations.'],
-  'google-ads-ppc': ['Google Ads & PPC Management in Miami', 'Capture high-intent demand with Google Ads strategy, keyword research, campaign management, creative testing, and conversion reporting.'],
-  'social-media-marketing': ['Social Media Marketing in Miami', 'Build brand relevance and demand with a focused social media strategy, channel planning, creative campaigns, and performance insights.'],
-  'social-media-management': ['Social Media Management Services', 'Stay consistent across social channels with editorial planning, publishing workflows, community guidance, and monthly performance insights.'],
-  'facebook-instagram-advertising': ['Facebook & Instagram Advertising', 'Generate demand through creative-first Meta advertising with audience strategy, campaign management, testing, optimization, and funnel reporting.'],
-  'content-marketing': ['Content Marketing Services', 'Turn business expertise into useful search and social content with a focused strategy, editorial roadmap, production briefs, and distribution plan.'],
-  'email-marketing': ['Email Marketing Services', 'Nurture prospects and customers with lifecycle strategy, campaign planning, responsive email templates, automation, and performance analysis.']
+  seo: { title: 'SEO Company Miami', description: 'Grow qualified organic traffic with an SEO company in Miami focused on local SEO, content, technical foundations, authority, and measurable leads.', keywords: ['SEO company Miami', 'SEO agency Miami', 'best SEO company Miami', 'local SEO company Miami', 'SEO services Miami', 'local SEO services Miami', 'SEO company Miami FL'] },
+  'website-development': { title: 'Website Development Miami', description: 'Website development in Miami combining custom web design, accessible engineering, ecommerce capability, SEO foundations, and conversion strategy.', keywords: ['Website development Miami', 'web design agency Miami', 'web development company Miami', 'web design Miami', 'website design company Miami', 'custom website development Miami', 'ecommerce website development Miami'] },
+  ppc: { title: 'PPC Agency Miami', description: 'A Miami PPC agency for Google Ads, paid search, ecommerce campaigns, creative testing, landing-page alignment, and conversion-focused reporting.', keywords: ['PPC agency Miami', 'Google Ads agency Miami', 'paid advertising agency Miami', 'PPC agency Miami FL', 'ecommerce PPC agency Miami', 'top PPC agency Miami'] },
+  'social-media-marketing': { title: 'Social Media Marketing Miami', description: 'Social media marketing in Miami connecting channel strategy, purposeful creative, campaign planning, audience growth, and measurable performance.', keywords: ['Social media marketing Miami', 'social media marketing Miami FL', 'social media marketing services Miami', 'social media agency Miami', 'social media management Miami'] },
+  'email-marketing': { title: 'Email Marketing Agency Miami', description: 'A Miami email marketing agency for lifecycle strategy, campaigns, automation, responsive templates, testing, and performance reporting.', keywords: ['Email marketing agency Miami', 'email marketing services Miami', 'automated email marketing services Miami', 'email marketing agency Miami FL'] },
+  'lead-generation': { title: 'Lead Generation Agency Miami', description: 'A Miami lead generation agency connecting search, paid media, landing pages, offers, qualification, follow-up, and attribution to produce opportunities.', keywords: ['Lead generation agency Miami', 'lead generation company Miami', 'B2B lead generation Miami', 'lead generation services Miami', 'digital marketing for small business Miami'] },
+  branding: { title: 'Branding Agency Miami', description: 'A Miami branding agency creating positioning, messaging, brand identity design, visual systems, guidelines, and practical rollout direction.', keywords: ['Branding agency Miami', 'brand identity design Miami', 'branding services Miami', 'brand development agency Miami'] },
+  'technical-seo': { title: 'Technical SEO Services', description: 'Improve crawling, indexing, structured data, site architecture, and Core Web Vitals with a prioritized technical SEO program.' },
+  'social-media-management': { title: 'Social Media Management Services', description: 'Stay consistent across social channels with editorial planning, publishing workflows, community guidance, and monthly performance insights.' },
+  'facebook-instagram-advertising': { title: 'Facebook & Instagram Advertising', description: 'Generate demand through creative-first Meta advertising with audience strategy, campaign management, testing, optimization, and funnel reporting.' },
+  'content-marketing': { title: 'Content Marketing Services', description: 'Turn business expertise into useful search and social content with a focused strategy, editorial roadmap, production briefs, and distribution plan.' }
 };
 
 export const staticPrerenderPaths = Object.keys(pageMetadata);
 export const indexablePaths = Object.entries(pageMetadata).filter(([, value]) => !value.noIndex).map(([path]) => path);
-export function getServiceMetadata(slug) { const [title, description] = serviceMetadata[slug] || []; return title ? { title, description } : null; }
+export function getServiceMetadata(slug) { return serviceMetadata[slug] || null; }
 export function getMetadata(pathname) { if (pageMetadata[pathname]) return pageMetadata[pathname]; if (pathname.startsWith('/services/')) return getServiceMetadata(pathname.split('/')[2]); return null; }
 export function siteOrigin() { const configured = typeof import.meta !== 'undefined' && import.meta.env?.VITE_CANONICAL_URL; return String(configured || SITE.origin).replace(/\/$/, ''); }
 export function absoluteUrl(path = '/') { if (/^https?:\/\//i.test(path)) return path; const normalized = path === '/' ? '/' : `/${String(path).replace(/^\/+|\/+$/g, '')}`; return `${siteOrigin()}${normalized}`; }
@@ -53,5 +55,6 @@ export function breadcrumbSchema(pathname, title) {
   parts.forEach((part, index) => { const path = `/${parts.slice(0, index + 1).join('/')}`; const name = index === parts.length - 1 && title ? title : part.replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()); items.push({ '@type': 'ListItem', position: index + 2, name, item: canonicalUrl(path) }); });
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
 }
-export function pageSchemas(pathname, title) { if (pathname === '/') return [organizationSchema(), websiteSchema()]; const breadcrumb = breadcrumbSchema(pathname, title); return breadcrumb ? [breadcrumb] : []; }
+export function marketingServiceSchema(pathname, metadata) { return { '@context': 'https://schema.org', '@type': 'Service', name: metadata.title, description: metadata.description, url: canonicalUrl(pathname), serviceType: metadata.title, provider: { '@id': absoluteUrl('/#organization') }, areaServed: [{ '@type': 'City', name: 'Miami' }, { '@type': 'AdministrativeArea', name: 'Miami-Dade County' }, { '@type': 'State', name: 'Florida' }] }; }
+export function pageSchemas(pathname, title) { if (pathname === '/') return [organizationSchema(), websiteSchema()]; const breadcrumb = breadcrumbSchema(pathname, title); const service = pathname.startsWith('/services/') ? getServiceMetadata(pathname.split('/')[2]) : null; return [breadcrumb, service && marketingServiceSchema(pathname, service)].filter(Boolean); }
 export function articleSchema({ title, description, path, image, datePublished, dateModified }) { return { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, mainEntityOfPage: canonicalUrl(path), image: [absoluteImage(image)], datePublished, dateModified: dateModified || datePublished, author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/') }, publisher: { '@id': absoluteUrl('/#organization') } }; }
