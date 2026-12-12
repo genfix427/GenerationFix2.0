@@ -16,7 +16,8 @@ function setLink(rel, href) {
 export default function Seo({ title, description, keywords, path = '/', image, imageAlt, type = 'website', noIndex = false, schemas, article }) {
   const configured = getMetadata(path) || {};
   const resolvedTitle = configured.title || title;
-  const fullTitle = path === '/' && !title ? SITE.defaultTitle : resolvedTitle?.includes(SITE.name) ? resolvedTitle : `${resolvedTitle || 'Digital Growth Agency'} | ${SITE.name}`;
+  const hasCompleteTitle = configured.exactTitle || resolvedTitle?.includes(SITE.name);
+  const fullTitle = path === '/' && !title ? SITE.defaultTitle : hasCompleteTitle ? resolvedTitle : `${resolvedTitle || 'Digital Growth Agency'} | ${SITE.name}`;
   const resolvedDescription = configured.description || description || SITE.defaultDescription;
   const resolvedKeywords = (configured.keywords || keywords || []).join(', ');
   const resolvedImage = absoluteImage(image || configured.image || SITE.defaultImage);

@@ -62,7 +62,9 @@ function metadataFor(path, post) {
 }
 
 function headFor(path, metadata) {
-  const pageTitle = path === '/' ? SITE.defaultTitle : `${metadata.title || 'Digital Growth Agency'} | ${SITE.name}`;
+  const resolvedTitle = metadata.title || 'Digital Growth Agency';
+  const hasCompleteTitle = metadata.exactTitle || resolvedTitle.includes(SITE.name);
+  const pageTitle = path === '/' ? SITE.defaultTitle : hasCompleteTitle ? resolvedTitle : `${resolvedTitle} | ${SITE.name}`;
   const description = metadata.description || SITE.defaultDescription;
   const canonicalAddress = canonical(path);
   const image = absolute(metadata.image || SITE.defaultImage);

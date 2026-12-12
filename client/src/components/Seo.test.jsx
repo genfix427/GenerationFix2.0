@@ -39,4 +39,10 @@ describe('Seo', () => {
     expect(schema).toContain('BreadcrumbList');
     expect(schema).toContain('AboutPage');
   });
+
+  it('uses an exact title when a page title must stay within the search result limit', async () => {
+    render(<Seo path="/work" />);
+    await waitFor(() => expect(document.title).toBe('How We Work | Miami Digital Marketing Agency'));
+    expect(document.head.querySelector('meta[property="og:title"]')).toHaveAttribute('content', 'How We Work | Miami Digital Marketing Agency');
+  });
 });
