@@ -19,4 +19,10 @@ describe('public service catalog', () => {
     expect(services.map((service) => service.slug)).not.toEqual(expect.arrayContaining(retiredSlugs));
     expect(services.map((service) => service.slug)).toEqual(expect.arrayContaining(['seo', 'website-development', 'ppc', 'social-media-marketing', 'email-marketing', 'lead-generation', 'branding']));
   });
+
+  it('defines a unique process heading for every service', () => {
+    const headings = services.map((service) => service.processHeading);
+    expect(headings.every(Boolean)).toBe(true);
+    expect(new Set(headings).size).toBe(services.length);
+  });
 });
