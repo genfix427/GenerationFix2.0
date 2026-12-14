@@ -22,6 +22,7 @@ const schema=z.object({
   PORT:z.coerce.number().int().min(1).max(65535).default(5000),
   CLIENT_URL:z.string().trim().min(1).default(defaultOrigin),
   RENDER_EXTERNAL_URL:optionalUrl,
+  FRONTEND_DEPLOY_HOOK_URL:optionalUrl,
   MONGODB_URI:z.string().trim().min(1).default('mongodb://127.0.0.1:27017/generationsfix'),
   JWT_ACCESS_SECRET:z.string().min(32).default('development-access-secret-change-me-123456'),
   ENABLE_API_DOCS:booleanValue,

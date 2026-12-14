@@ -1,0 +1,6 @@
+import { describe,expect,it } from 'vitest';
+import { blogSeoChecks } from './BlogAdmin';
+
+const complete={slug:'miami-seo-guide',excerpt:'A detailed guide for Miami businesses that want better local visibility, qualified traffic, and measurable organic growth.',content:'<p>Introduction</p><h2>Build the right foundation</h2><p>Useful guidance.</p>',featuredImage:{url:'/images/guide.webp',alt:'Miami business team reviewing an SEO strategy',width:1600,height:900},seo:{title:'Miami SEO Guide for Sustainable Local Growth',description:'A practical guide to improving local search visibility with useful content, stronger location signals, technical foundations, and measurable SEO work.',focusKeyword:'Miami SEO'}};
+
+describe('blog SEO publishing checks',()=>{it('passes a complete article',()=>expect(blogSeoChecks(complete).every(([,passed])=>passed)).toBe(true));it('flags incomplete SEO fields',()=>{const checks=Object.fromEntries(blogSeoChecks({...complete,seo:{title:'Short',description:'Short',focusKeyword:''},featuredImage:{url:'',alt:'',width:'',height:''}}));expect(checks['SEO title is 30–60 characters']).toBe(false);expect(checks['Featured image dimensions are set']).toBe(false);expect(checks['Focus topic is defined']).toBe(false);});});

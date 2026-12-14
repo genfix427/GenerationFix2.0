@@ -18,6 +18,7 @@ const EnquiriesAdmin = lazy(() => import('./pages/EnquiriesAdmin'));
 const ContactsAdmin = lazy(() => import('./pages/ContactsAdmin'));
 const NewsletterAdmin = lazy(() => import('./pages/NewsletterAdmin'));
 const ServicesAdmin = lazy(() => import('./pages/ServicesAdmin'));
+const BlogAdmin = lazy(() => import('./pages/BlogAdmin'));
 const ActivityAdmin = lazy(() => import('./pages/ActivityAdmin'));
 const Notifications = lazy(() => import('./pages/Notifications'));
 const routerBase = import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -39,6 +40,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <Route path="contacts" element={<ContactsAdmin />} />
       <Route path="newsletter" element={<NewsletterAdmin />} />
       <Route path="services" element={<ServicesAdmin />} />
+      <Route path="blog" element={<BlogAdmin />} />
       <Route path="activity" element={<ActivityAdmin />} />
       <Route path="notifications" element={<Notifications />} />
     </Route>

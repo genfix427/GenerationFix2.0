@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import sanitizeHtml from 'sanitize-html';
 import BlogPost from '../models/BlogPost.js';
 import ContactMessage from '../models/ContactMessage.js';
 import Enquiry from '../models/Enquiry.js';
@@ -16,6 +15,7 @@ import { sendEnquiryEmails,sendSubscriptionEmail } from '../services/emailServic
 import { notifyCeo } from '../services/notificationService.js';
 import { env } from '../config/env.js';
 import { retiredServiceSlugs } from '../config/serviceCatalog.js';
+import { readingMinutes,sanitizeBlogContent } from '../utils/blogContent.js';
 
 const router=Router();
 const publicLimit=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:true,legacyHeaders:false,message:{success:false,message:'Too many requests. Please wait and try again.'}});
@@ -53,7 +53,7 @@ router.post('/contact',publicLimit,validate(contactSchema),asyncHandler(async(re
   success(res,null,'Thanks for reaching out. We’ll review your message shortly.',201);
 }));
 
-router.get('/blog',asyncHandler(async(_req,res)=>success(res,await BlogPost.find({status:'published'}).select('title slug excerpt category featuredImage publishedAt').sort({publishedAt:-1}).lean())));
-router.get('/blog/:slug',asyncHandler(async(req,res)=>{const item=await BlogPost.findOne({slug:req.params.slug,status:'published'}).lean();if(!item)throw new ApiError(404,'Article not found.');item.content=sanitizeHtml(item.content,{allowedTags:['p','h2','h3','ul','ol','li','strong','em','a','blockquote'],allowedAttributes:{a:['href','target','rel']}});success(res,item);}));
+router.get('/blog',asyncHandler(async(_req,res)=>{const items=await BlogPost.find({status:'published'}).select('title slug excerpt category featuredImage seo publishedAt updatedAt author content').populate('author','name jobTitle').sort({publishedAt:-1}).lean();success(res,items.map(item=>({...item,readingMinutes:readingMinutes(item.content),content:undefined})));}));
+router.get('/blog/:slug',asyncHandler(async(req,res)=>{const item=await BlogPost.findOne({slug:req.params.slug,status:'published'}).populate('author','name jobTitle').lean();if(!item)throw new ApiError(404,'Article not found.');item.content=sanitizeBlogContent(item.content);item.readingMinutes=readingMinutes(item.content);success(res,item);}));
 
 export default router;

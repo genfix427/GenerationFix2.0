@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import { Activity, BriefcaseBusiness, CheckCircle2, Clock3, Globe2, Inbox, Mail, MessageSquareText, Plus, TimerReset, TrendingUp } from 'lucide-react';
+import { Activity, BookOpenText, BriefcaseBusiness, CheckCircle2, Clock3, Globe2, Inbox, Mail, MessageSquareText, Plus, TimerReset, TrendingUp } from 'lucide-react';
 import { Avatar, EmptyState, Progress } from '../components/CrmUi';
 import { api, formatDate } from '../lib';
 
@@ -38,7 +38,7 @@ export default function Dashboard() {
       <div className="metric-icon"><Icon /></div><div><span>{label}</span><strong>{value}</strong><small>{note}</small></div>
     </article>)}</section>
 
-    {isCeo&&website&&<section className="business-pulse"><header><div><span>Website & growth pulse</span><h2>Live business operations</h2></div><Link to="/website">Open website overview</Link></header><div><Link to="/enquiries"><span><Inbox/></span><div><small>New enquiries</small><strong>{website.newEnquiries}</strong></div></Link><Link to="/contacts"><span><MessageSquareText/></span><div><small>Unread messages</small><strong>{website.newMessages}</strong></div></Link><Link to="/newsletter"><span><Mail/></span><div><small>Subscribers</small><strong>{website.totalSubscribers}</strong></div></Link><Link to="/services"><span><Globe2/></span><div><small>Published services</small><strong>{website.activeServices}</strong></div></Link></div></section>}
+    {isCeo&&website&&<section className="business-pulse"><header><div><span>Website & growth pulse</span><h2>Live business operations</h2></div><Link to="/website">Open website overview</Link></header><div><Link to="/enquiries"><span><Inbox/></span><div><small>New enquiries</small><strong>{website.newEnquiries}</strong></div></Link><Link to="/contacts"><span><MessageSquareText/></span><div><small>Unread messages</small><strong>{website.newMessages}</strong></div></Link><Link to="/newsletter"><span><Mail/></span><div><small>Subscribers</small><strong>{website.totalSubscribers}</strong></div></Link><Link to="/services"><span><Globe2/></span><div><small>Published services</small><strong>{website.activeServices}</strong></div></Link><Link to="/blog"><span><BookOpenText/></span><div><small>Published articles</small><strong>{website.publishedBlogPosts||0}</strong></div></Link></div></section>}
 
     <div className="crm-dashboard-grid">
       <section className="crm-panel activity-panel">

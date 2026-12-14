@@ -53,8 +53,10 @@ function metadataFor(path, post) {
     description: post.seo?.description || post.excerpt,
     image: post.featuredImage?.url || SITE.defaultImage,
     imageAlt: post.featuredImage?.alt || post.title,
+    exactTitle: Boolean(post.seo?.title),
+    keywords: [post.seo?.focusKeyword, ...(post.seo?.keywords || [])].filter(Boolean),
     type: 'article',
-    schemas: [...pageSchemas(path, post.title), articleSchema({ title: post.title, description: post.seo?.description || post.excerpt, path, image: post.featuredImage?.url || SITE.defaultImage, datePublished: post.publishedAt || post.createdAt, dateModified: post.updatedAt })],
+    schemas: [...pageSchemas(path, post.title), articleSchema({ title: post.title, description: post.seo?.description || post.excerpt, path, image: post.featuredImage?.url || SITE.defaultImage, datePublished: post.publishedAt || post.createdAt, dateModified: post.updatedAt, author: post.author })],
     article: { datePublished: post.publishedAt || post.createdAt, dateModified: post.updatedAt }
   };
   const configured = getMetadata(path) || {};

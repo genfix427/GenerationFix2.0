@@ -13,10 +13,10 @@ function setLink(rel, href) {
   node.href = href;
 }
 
-export default function Seo({ title, description, keywords, path = '/', image, imageAlt, type = 'website', noIndex = false, schemas, article }) {
+export default function Seo({ title, description, keywords, exactTitle = false, path = '/', image, imageAlt, type = 'website', noIndex = false, schemas, article }) {
   const configured = getMetadata(path) || {};
   const resolvedTitle = configured.title || title;
-  const hasCompleteTitle = configured.exactTitle || resolvedTitle?.includes(SITE.name);
+  const hasCompleteTitle = exactTitle || configured.exactTitle || resolvedTitle?.includes(SITE.name);
   const fullTitle = path === '/' && !title ? SITE.defaultTitle : hasCompleteTitle ? resolvedTitle : `${resolvedTitle || 'Digital Growth Agency'} | ${SITE.name}`;
   const resolvedDescription = configured.description || description || SITE.defaultDescription;
   const resolvedKeywords = (configured.keywords || keywords || []).join(', ');

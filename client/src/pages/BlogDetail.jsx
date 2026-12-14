@@ -24,7 +24,9 @@ export default function BlogDetail({ initialPost = null }) {
   const image = post.featuredImage?.url || '/images/growth-system.webp';
   const schemas = [
     ...pageSchemas(path, post.title),
-    articleSchema({ title: post.title, description: seoDescription, path, image, datePublished: post.publishedAt || post.createdAt, dateModified: post.updatedAt })
+    articleSchema({ title: post.title, description: seoDescription, path, image, datePublished: post.publishedAt || post.createdAt, dateModified: post.updatedAt, author: post.author })
   ];
-  return <><PageHero eyebrow={post.category || 'Insight'} title={post.title} description={post.excerpt} seoTitle={seoTitle} seoDescription={seoDescription} path={path} image={image} imageAlt={post.featuredImage?.alt || post.title} type="article" schemas={schemas} article={{ datePublished: post.publishedAt || post.createdAt, dateModified: post.updatedAt }} />{post.featuredImage?.url && <div className="article-image container"><img src={post.featuredImage.url} alt={post.featuredImage.alt || post.title} fetchPriority="high" /></div>}<article className="article container" dangerouslySetInnerHTML={{ __html: post.content }} /></>;
+  const publishedDate=post.publishedAt||post.createdAt;
+  const displayDate=publishedDate?new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric'}).format(new Date(publishedDate)):'';
+  return <><PageHero eyebrow={post.category || 'Insight'} title={post.title} description={post.excerpt} seoTitle={seoTitle} seoDescription={seoDescription} keywords={post.seo?.keywords} exactTitle={Boolean(post.seo?.title)} path={path} image={image} imageAlt={post.featuredImage?.alt || post.title} type="article" schemas={schemas} article={{ datePublished: publishedDate, dateModified: post.updatedAt }} /><div className="article-byline container"><span>By {post.author?.name||'GenerationsFix'}</span>{displayDate&&<time dateTime={publishedDate}>{displayDate}</time>}<span>{post.readingMinutes||1} min read</span></div>{post.featuredImage?.url && <div className="article-image container"><img src={post.featuredImage.url} alt={post.featuredImage.alt || post.title} width={post.featuredImage.width} height={post.featuredImage.height} fetchPriority="high" /></div>}<article className="article container" dangerouslySetInnerHTML={{ __html: post.content }} /></>;
 }

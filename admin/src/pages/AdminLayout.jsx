@@ -1,6 +1,6 @@
 import { useCallback,useEffect,useMemo,useState } from 'react';
 import { NavLink,Outlet,useLocation,useNavigate } from 'react-router-dom';
-import { Activity,Bell,BriefcaseBusiness,CheckSquare2,Gauge,Globe2,Inbox,LayoutDashboard,LogOut,Mail,Menu,MessageSquareText,Moon,ShieldCheck,Sun,Users,X } from 'lucide-react';
+import { Activity,Bell,BookOpenText,BriefcaseBusiness,CheckSquare2,Gauge,Globe2,Inbox,LayoutDashboard,LogOut,Mail,Menu,MessageSquareText,Moon,ShieldCheck,Sun,Users,X } from 'lucide-react';
 import Logo from '../components/Logo';
 import { Avatar } from '../components/CrmUi';
 import NotificationPanel,{ NotificationToast } from '../components/NotificationPanel';
@@ -8,7 +8,7 @@ import { api,isCeo } from '../lib';
 import { decrementSectionCount,sectionForNotification,sectionForPath } from '../notification-sections';
 
 const crmLinks=[[Gauge,'Overview','/'],[BriefcaseBusiness,'Projects','/projects'],[CheckSquare2,'Tasks & todos','/tasks']];
-const businessLinks=[[LayoutDashboard,'Website overview','/website'],[Inbox,'Enquiries','/enquiries'],[MessageSquareText,'Contact inbox','/contacts'],[Mail,'Newsletter','/newsletter'],[Globe2,'Services','/services']];
+const businessLinks=[[LayoutDashboard,'Website overview','/website'],[Inbox,'Enquiries','/enquiries'],[MessageSquareText,'Contact inbox','/contacts'],[Mail,'Newsletter','/newsletter'],[Globe2,'Services','/services'],[BookOpenText,'Blog & insights','/blog']];
 
 function NavGroup({label,links,close}){return <div className="nav-group"><span>{label}</span>{links.map(([Icon,text,route,count])=><NavLink key={route} end={route==='/'} to={route} onClick={close}><Icon/>{text}{count>0&&<b className="nav-count">{count>99?'99+':count}</b>}</NavLink>)}</div>;}
 

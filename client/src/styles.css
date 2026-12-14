@@ -330,3 +330,18 @@ body { overflow-x:clip; }
   .industry-service-area { padding:65px 0; }
   .work-rhythm-list article { grid-template-columns:34px 1fr; gap:14px; }
 }
+
+/* Insights and article presentation */
+.blog-index-section{background:linear-gradient(180deg,#fff,#f4f8f7)}
+.post-card{padding:0;display:flex;flex-direction:column;min-height:100%;background:#fff;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.post-card:hover{transform:translateY(-5px);border-color:#a6c7c8;box-shadow:0 24px 55px rgba(6,39,50,.1)}
+.post-image-link{display:block;overflow:hidden;aspect-ratio:16/10;background:#eaf1ef}
+.post-image-link img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.post-card:hover .post-image-link img{transform:scale(1.035)}
+.post-card-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:28px 30px 0}
+.post-card-meta span{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.7rem}.post-card-meta svg{width:14px}
+.post-card h2,.post-card>p,.post-card>.inline-link{margin-left:30px;margin-right:30px}.post-card h2{margin-top:12px;margin-bottom:12px}.post-card h2 a:hover{color:var(--ocean)}.post-card>p{flex:1;margin-top:0}.post-card>.inline-link{margin-top:10px;margin-bottom:30px}
+.article-byline{max-width:800px;display:flex;align-items:center;justify-content:center;gap:12px;padding-top:28px;color:var(--muted);font-size:.78rem}.article-byline>*+*:before{content:'•';margin-right:12px;color:var(--coral)}
+.article-image{overflow:hidden}.article-image img{height:auto;aspect-ratio:16/9}
+.article h2{font-size:2rem;letter-spacing:-.035em;line-height:1.2}.article h3{font-size:1.35rem;margin-top:34px}.article p,.article li{color:#415965}.article a{color:var(--ocean);text-decoration:underline;text-underline-offset:3px}.article blockquote{margin:38px 0;padding:8px 0 8px 28px;border-left:4px solid var(--coral);font-size:1.25rem;color:var(--navy)}.article pre{overflow:auto;padding:20px;background:#071d29;color:#d8e8e9}.article hr{border:0;border-top:1px solid var(--line);margin:45px 0}
+@media(max-width:760px){.post-card h2,.post-card>p,.post-card>.inline-link{margin-left:22px;margin-right:22px}.post-card-meta{padding:22px 22px 0}.article-byline{flex-wrap:wrap;padding-top:22px}.article h2{font-size:1.6rem}.article-image{margin-top:45px}}
