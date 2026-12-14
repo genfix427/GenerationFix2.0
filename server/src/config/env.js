@@ -32,7 +32,7 @@ const schema=z.object({
   BREVO_SMTP_USER:optionalString,
   BREVO_SMTP_KEY:optionalString,
   MAIL_FROM_NAME:z.string().trim().min(1).max(100).default('GenerationsFix'),
-  MAIL_FROM_ADDRESS:z.email().default('noreply@example.com'),
+  MAIL_FROM_ADDRESS:z.email().default('support@generationsfix.com'),
   ADMIN_NOTIFICATION_EMAIL:optionalEmail
 }).superRefine((data,ctx)=>{
   const origins=data.CLIENT_URL.split(',').map(value=>value.trim()).filter(Boolean);
