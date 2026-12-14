@@ -63,7 +63,7 @@
 /* CEO blog publishing */
 .business-pulse>div{grid-template-columns:repeat(5,1fr)}
 .overview-metrics{grid-template-columns:repeat(6,1fr)}
-.crm-modal.wide:has(.blog-editor){width:min(1180px,100%)}
+.crm-modal.wide:has(.blog-editor){width:min(1180px,calc(100vw - 44px));max-height:calc(100vh - 44px)}
 .blog-editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
 .blog-editor-fields{min-width:0}.blog-editor-fields>.crm-field-grid{margin-bottom:22px}
 .blog-content-input{font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;line-height:1.55;resize:vertical}
@@ -77,3 +77,4 @@
 @media(max-width:1250px){.overview-metrics{grid-template-columns:repeat(3,1fr)}.blog-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-editor-layout{grid-template-columns:1fr}.blog-seo-panel{position:static}}
 @media(max-width:760px){.business-pulse>div{grid-template-columns:1fr 1fr}.blog-admin-grid{grid-template-columns:1fr}.blog-editor-layout{display:block}.blog-fieldset{padding:14px}.blog-seo-panel{margin-top:18px}.blog-filterbar>select{width:100%}}
 @media(max-width:440px){.business-pulse>div{grid-template-columns:1fr}}
+.blog-seo-panel{top:84px;align-self:start;min-width:0;border-radius:8px}
