@@ -78,3 +78,5 @@
 @media(max-width:760px){.business-pulse>div{grid-template-columns:1fr 1fr}.blog-admin-grid{grid-template-columns:1fr}.blog-editor-layout{display:block}.blog-fieldset{padding:14px}.blog-seo-panel{margin-top:18px}.blog-filterbar>select{width:100%}}
 @media(max-width:440px){.business-pulse>div{grid-template-columns:1fr}}
 .blog-seo-panel{top:84px;align-self:start;min-width:0;border-radius:8px}
+.crm-form.blog-editor{padding-bottom:0}.blog-savebar{position:sticky;z-index:3;bottom:0;align-items:center;margin:24px -26px 0;padding:16px 26px;background:var(--crm-surface);border-top:1px solid var(--crm-border);box-shadow:0 -12px 28px rgba(7,31,42,.08)}.blog-save-state{flex:1;color:var(--crm-muted);font-size:.68rem;font-weight:750;line-height:1.45}.blog-save-state.error{color:#b53e35}.admin-dark .blog-savebar{box-shadow:0 -12px 28px rgba(0,0,0,.2)}
+@media(max-width:760px){.blog-savebar{margin:22px -20px 0;padding:14px 20px;display:grid;grid-template-columns:1fr 1fr}.blog-save-state{grid-column:1/-1}.blog-savebar .admin-button{width:100%}}
