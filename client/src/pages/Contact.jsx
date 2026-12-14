@@ -8,7 +8,7 @@ import { api } from '../lib';
 import { trackLead } from '../lib/analytics';
 
 const contactCards = [
-  { className:'contact-card-address', image:'/images/miami-hero.webp', icon:MapPin, label:'Our Miami studio', title:'821 SW 2nd St #10', note:'Miami, FL 33130', href:'https://www.google.com/maps/search/?api=1&query=821+SW+2nd+St+%2310+Miami+FL+33130', action:'Open in Maps', external:true },
+  { className:'contact-card-address', image:'/images/miami-hero.webp', icon:MapPin, label:'Our Miami studio', title:'915 NW 1st Avenue T604', note:'Miami, FL 33136', href:'https://www.google.com/maps/search/?api=1&query=915+NW+1st+Avenue+T604+Miami+FL+33136', action:'Open in Maps', external:true },
   { className:'contact-card-support', image:'/images/agency-team.webp', icon:Clock3, label:'24/7 support', title:'Here when it matters.', note:'Facing an issue? Call our team any time.', href:'tel:+17865056525', action:'Call support' },
   { className:'contact-card-phone', image:'/images/performance-marketing.webp', icon:CalendarCheck, label:'Book by phone', title:'+1 (786) 505-6525', note:'A direct conversation is often the fastest way forward.', href:'tel:+17865056525', action:'Start a conversation' },
   { className:'contact-card-email', image:'/images/brand-studio.webp', icon:Mail, label:'Email our team', title:'Prefer to write?', note:'Send the context and we will respond thoughtfully.', href:'mailto:support@generationsfix.com', action:'Email GenerationsFix' }

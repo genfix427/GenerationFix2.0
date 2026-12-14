@@ -5,7 +5,7 @@ export const SITE = {
   defaultImage: '/images/miami-hero.webp',
   defaultImageAlt: 'Miami skyline at blue hour, home of GenerationsFix digital agency',
   phone: '+17865056525', email: 'support@generationsfix.com',
-  address: { streetAddress: '821 SW 2nd St #10', addressLocality: 'Miami', addressRegion: 'FL', postalCode: '33130', addressCountry: 'US' }
+  address: { streetAddress: '915 NW 1st Avenue T604', addressLocality: 'Miami', addressRegion: 'FL', postalCode: '33136', addressCountry: 'US' }
 };
 
 export const pageMetadata = {
@@ -46,7 +46,7 @@ export function siteOrigin() { const configured = typeof import.meta !== 'undefi
 export function absoluteUrl(path = '/') { if (/^https?:\/\//i.test(path)) return path; const normalized = path === '/' ? '/' : `/${String(path).replace(/^\/+|\/+$/g, '')}`; return `${siteOrigin()}${normalized}`; }
 export function canonicalUrl(path = '/') { if (/^https?:\/\//i.test(path)) return path; if (path === '/') return absoluteUrl('/'); return `${absoluteUrl(path)}/`; }
 export function absoluteImage(path = SITE.defaultImage) { return absoluteUrl(path); }
-export function organizationSchema() { return { '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness'], '@id': absoluteUrl('/#organization'), name: SITE.name, legalName: SITE.legalName, url: absoluteUrl('/'), logo: absoluteUrl('/favicon.svg'), image: absoluteImage(), telephone: SITE.phone, email: SITE.email, priceRange: '$$', address: { '@type': 'PostalAddress', ...SITE.address }, areaServed: [{ '@type': 'City', name: 'Miami' }, { '@type': 'AdministrativeArea', name: 'Miami-Dade County' }, { '@type': 'State', name: 'Florida' }], contactPoint: { '@type': 'ContactPoint', telephone: SITE.phone, contactType: 'sales', areaServed: 'US', availableLanguage: 'English' }, hasMap: 'https://www.google.com/maps/search/?api=1&query=821+SW+2nd+St+%2310+Miami+FL+33130' }; }
+export function organizationSchema() { return { '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness'], '@id': absoluteUrl('/#organization'), name: SITE.name, legalName: SITE.legalName, url: absoluteUrl('/'), logo: absoluteUrl('/favicon.svg'), image: absoluteImage(), telephone: SITE.phone, email: SITE.email, priceRange: '$$', address: { '@type': 'PostalAddress', ...SITE.address }, areaServed: [{ '@type': 'City', name: 'Miami' }, { '@type': 'AdministrativeArea', name: 'Miami-Dade County' }, { '@type': 'State', name: 'Florida' }], contactPoint: { '@type': 'ContactPoint', telephone: SITE.phone, contactType: 'sales', areaServed: 'US', availableLanguage: 'English' }, hasMap: 'https://www.google.com/maps/search/?api=1&query=915+NW+1st+Avenue+T604+Miami+FL+33136' }; }
 export function websiteSchema() { return { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absoluteUrl('/#website'), url: absoluteUrl('/'), name: SITE.name, publisher: { '@id': absoluteUrl('/#organization') }, inLanguage: 'en-US' }; }
 export function breadcrumbSchema(pathname, title) {
   if (!pathname || pathname === '/') return null;
