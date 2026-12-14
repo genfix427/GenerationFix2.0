@@ -3,7 +3,7 @@ import { CheckCircle2, MapPin } from 'lucide-react';
 import Seo from '../components/Seo';
 import ConsultationForm from '../components/ConsultationForm';
 import SiteImage from '../components/SiteImage';
-import { services } from '../data/content';
+import { getServiceContent, services } from '../data/content';
 import { getSiteImage } from '../data/images';
 import NotFound from './NotFound';
 
@@ -11,13 +11,14 @@ const serviceVisuals = ['/images/performance-marketing.webp', '/images/miami-hos
 
 export default function ServiceDetail() {
   const { slug } = useParams();
-  const service = services.find((item) => item.slug === slug);
+  const service = getServiceContent(slug);
   if (!service) return <NotFound />;
   const Icon = service.icon;
-  const image = serviceVisuals[services.indexOf(service) % serviceVisuals.length];
+  const image = service.image || serviceVisuals[services.indexOf(service) % serviceVisuals.length];
+  const seoImage = service.seoImage || image;
   const imageMetadata = getSiteImage(image);
   return <>
-    <Seo title={service.h1 || service.title} description={service.short} path={`/services/${slug}`} image={image} imageAlt={imageMetadata?.alt} />
+    <Seo title={service.h1 || service.title} description={service.short} path={`/services/${slug}`} image={seoImage} imageAlt={imageMetadata?.alt} />
     <section className="service-hero service-hero-image"><SiteImage src={image} loading="eager" fetchPriority="high" /><div className="service-hero-shade" /><div className="container service-hero-grid"><div><span className="eyebrow light">{service.category}</span><h1>{service.h1 || service.title}</h1><p>{service.short}</p><a className="button button-coral" href="#enquire">Discuss this service</a></div><div className="service-hero-icon"><Icon /></div></div></section>
     <section className="service-miami-lens"><div className="container"><span><MapPin /> Miami market lens</span><p>For Miami businesses, we account for neighborhood-level discovery, mobile-first customer behavior, reputation signals, seasonal demand, and the speed expected in a competitive local market.</p><a href="#enquire">Request a tailored recommendation</a></div></section>
     <section className="service-visual-break"><SiteImage src="/images/agency-team.webp" loading="lazy" /><div><span>Senior thinking, close to the work</span><strong>Built with you—not handed off.</strong></div></section>

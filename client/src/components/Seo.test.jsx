@@ -45,4 +45,27 @@ describe('Seo', () => {
     await waitFor(() => expect(document.title).toBe('How We Work | Miami Digital Marketing Agency'));
     expect(document.head.querySelector('meta[property="og:title"]')).toHaveAttribute('content', 'How We Work | Miami Digital Marketing Agency');
   });
+
+  it('publishes the approved metadata for the canonical Google Ads and PPC page', async () => {
+    const title = 'Google Ads Agency in Miami | PPC Management | GenerationsFix';
+    const description = 'Looking for a Google Ads agency in Miami? Get PPC strategy, keyword research, campaign management and conversion tracking from GenerationsFix.';
+    render(<Seo path="/services/google-ads-ppc" />);
+    await waitFor(() => expect(document.title).toBe(title));
+
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute('content', description);
+    expect(document.head.querySelector('meta[property="og:title"]')).toHaveAttribute('content', title);
+    expect(document.head.querySelector('meta[property="og:description"]')).toHaveAttribute('content', description);
+    expect(document.head.querySelector('meta[name="twitter:title"]')).toHaveAttribute('content', title);
+    expect(document.head.querySelector('meta[name="twitter:description"]')).toHaveAttribute('content', description);
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'index, follow, max-image-preview:large');
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.generationsfix.com/services/google-ads-ppc/');
+    expect(document.head.querySelectorAll('meta[name="description"]')).toHaveLength(1);
+    expect(document.head.querySelectorAll('meta[property="og:title"]')).toHaveLength(1);
+    expect(document.head.querySelectorAll('meta[name="twitter:title"]')).toHaveLength(1);
+
+    const schema = JSON.parse(document.head.querySelector('script[data-generationsfix-schema]').textContent);
+    expect(schema).toHaveLength(1);
+    expect(schema[0]['@type']).toBe('BreadcrumbList');
+    expect(schema[0].itemListElement.at(-1).name).toBe('Google Ads & PPC Management in Miami');
+  });
 });

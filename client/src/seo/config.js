@@ -18,6 +18,7 @@ export const pageMetadata = {
   '/blog': { title: 'Digital Marketing & SEO Insights', description: 'Practical insights from GenerationsFix on SEO, paid media, digital experience, social media, content, email, and sustainable growth.', image: '/images/growth-system.webp' },
   '/contact': { title: 'Contact Our Miami Digital Marketing Agency', description: 'Contact GenerationsFix in Miami for SEO, web design, paid media, social media, content, email, and digital growth support. Call +1 (786) 505-6525.', image: '/images/miami-hospitality.webp' },
   '/consultation': { title: 'Free Digital Marketing Consultation', description: 'Book a free digital marketing consultation with GenerationsFix. Share your goals and receive a clear recommendation for your next growth move.', image: '/images/agency-team.webp' },
+  '/services/google-ads-ppc': { title: 'Google Ads Agency in Miami | PPC Management | GenerationsFix', exactTitle: true, description: 'Looking for a Google Ads agency in Miami? Get PPC strategy, keyword research, campaign management and conversion tracking from GenerationsFix.', image: '/images/miami-hero.webp', schemaTitle: 'Google Ads & PPC Management in Miami', excludeFromSitemap: true },
   '/sitemap': { title: 'Website Sitemap', description: 'Browse the main pages, digital marketing services, resources, and contact information available on the GenerationsFix website.' },
   '/privacy': { title: 'Privacy Policy', description: 'Read the GenerationsFix privacy policy and learn how website and enquiry information is collected, used, retained, and protected.', noIndex: true },
   '/terms': { title: 'Terms & Conditions', description: 'Read the terms and conditions that govern use of the GenerationsFix website.', noIndex: true },
@@ -39,7 +40,7 @@ export const serviceMetadata = {
 };
 
 export const staticPrerenderPaths = Object.keys(pageMetadata);
-export const indexablePaths = Object.entries(pageMetadata).filter(([, value]) => !value.noIndex).map(([path]) => path);
+export const indexablePaths = Object.entries(pageMetadata).filter(([, value]) => !value.noIndex && !value.excludeFromSitemap).map(([path]) => path);
 export function getServiceMetadata(slug) { return serviceMetadata[slug] || null; }
 export function getMetadata(pathname) { if (pageMetadata[pathname]) return pageMetadata[pathname]; if (pathname.startsWith('/services/')) return getServiceMetadata(pathname.split('/')[2]); return null; }
 export function siteOrigin() { const configured = typeof import.meta !== 'undefined' && import.meta.env?.VITE_CANONICAL_URL; return String(configured || SITE.origin).replace(/\/$/, ''); }
@@ -60,7 +61,7 @@ export function webPageSchema(pathname, metadata, type = 'WebPage') { return { '
 export function pageSchemas(pathname, title) {
   if (pathname === '/') return [organizationSchema(), websiteSchema()];
   const metadata = getMetadata(pathname);
-  const breadcrumb = breadcrumbSchema(pathname, title);
+  const breadcrumb = breadcrumbSchema(pathname, metadata?.schemaTitle || title);
   const service = pathname.startsWith('/services/') ? getServiceMetadata(pathname.split('/')[2]) : null;
   const pageType = pathname === '/about' ? 'AboutPage' : pathname === '/contact' ? 'ContactPage' : null;
   return [breadcrumb, service && marketingServiceSchema(pathname, service), pageType && metadata && webPageSchema(pathname, metadata, pageType)].filter(Boolean);

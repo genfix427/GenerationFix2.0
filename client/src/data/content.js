@@ -72,6 +72,19 @@ export const services = [
   }
 ];
 
+export const legacyServicePages = {
+  'google-ads-ppc': {
+    slug: 'google-ads-ppc', title: 'Google Ads & PPC', processHeading: 'A practical system, not a disconnected set of tasks.',
+    short: 'Capture active demand with disciplined targeting, creative testing, and clear attribution.', icon: MousePointerClick, category: 'Paid Growth',
+    deliverables: ['Account architecture', 'Keyword strategy', 'Ad creative', 'Conversion reporting'],
+    image: '/images/brand-studio.webp', seoImage: '/images/miami-hero.webp'
+  }
+};
+
+export function getServiceContent(slug) {
+  return services.find((service) => service.slug === slug) || legacyServicePages[slug] || null;
+}
+
 export const industries = ['Hospitality & Tourism', 'Real Estate', 'Professional Services', 'Health & Wellness', 'Home Services', 'Retail & E-commerce'];
 
 export const process = [
