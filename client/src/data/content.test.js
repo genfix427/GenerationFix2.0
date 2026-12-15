@@ -25,4 +25,15 @@ describe('public service catalog', () => {
     expect(headings.every(Boolean)).toBe(true);
     expect(new Set(headings).size).toBe(services.length);
   });
+
+  it('provides useful service-specific copy instead of thin shared templates', () => {
+    services.forEach((service) => {
+      expect(service.marketLens.length).toBeGreaterThan(80);
+      expect(service.seoContent.paragraphs).toHaveLength(2);
+      expect(service.seoContent.paragraphs.every((paragraph) => paragraph.length > 100)).toBe(true);
+      expect(service.engagementIntro.length).toBeGreaterThan(80);
+      expect(service.howWeWork.length).toBeGreaterThan(80);
+      expect(service.outcomes).toHaveLength(4);
+    });
+  });
 });

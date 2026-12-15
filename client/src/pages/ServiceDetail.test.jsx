@@ -48,6 +48,6 @@ describe('ServiceDetail process heading', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Google Ads & PPC' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'A practical system, not a disconnected set of tasks.' })).toBeInTheDocument();
-    expect(screen.getByText('Capture active demand with disciplined targeting, creative testing, and clear attribution.')).toBeInTheDocument();
+    expect(screen.getByText('Capture active demand with disciplined targeting, creative testing and clear attribution.')).toBeInTheDocument();
   });
 });

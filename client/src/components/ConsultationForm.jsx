@@ -38,7 +38,7 @@ export default function ConsultationForm({ selectedService = '' }) {
       <label>Service<select {...register('service')}><option value="">Select a service</option>{services.map(s => <option key={s.slug} value={s.slug}>{s.title}</option>)}</select>{fieldError('service')}</label>
       <label>Monthly marketing budget<select {...register('budget')}><option value="">Select a range</option><option>$2,500–$5,000</option><option>$5,000–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option><option>Not sure yet</option></select>{fieldError('budget')}</label>
       <label>Preferred contact<select {...register('preferredContact')}><option value="email">Email</option><option value="phone">Phone</option><option value="video">Video call</option></select>{fieldError('preferredContact')}</label>
-      <label className="full">What would you like to achieve?<textarea {...register('goals')} rows="5" placeholder="Tell us about the opportunity, current challenges, and what a successful outcome looks like." />{fieldError('goals')}</label>
+      <label className="full">What would you like to achieve?<textarea {...register('goals')} rows="5" placeholder="Tell us about the goal, current challenge and what a successful outcome would look like." />{fieldError('goals')}</label>
       <input className="honey" tabIndex="-1" autoComplete="off" {...register('company')} aria-hidden="true" />
       <label className="consent full"><input type="checkbox" {...register('consent')} /><span>I agree to the <Link to="/privacy/">privacy policy</Link> and consent to being contacted about this request.{fieldError('consent')}</span></label>
     </div>
